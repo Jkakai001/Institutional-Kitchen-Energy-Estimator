@@ -1,0 +1,8 @@
+# Source research files are not part of the public website
+*.xlsx
+*.docx
+
+# Local operating-system and deployment metadata
+.DS_Store
+.vercel/
+

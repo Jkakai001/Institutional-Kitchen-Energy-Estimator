@@ -1,0 +1,509 @@
+{
+  "months": [
+    "Jan-23",
+    "Feb-23",
+    "Mar-23",
+    "Apr-23",
+    "May-23",
+    "Jun-23",
+    "Jul-23",
+    "Aug-23",
+    "Sep-23",
+    "Oct-23",
+    "Nov-23",
+    "Dec-23",
+    "Jan-24",
+    "Feb-24",
+    "Mar-24",
+    "Apr-24",
+    "May-24",
+    "Jun-24",
+    "Jul-24",
+    "Aug-24",
+    "Sep-24",
+    "Oct-24",
+    "Nov-24",
+    "Dec-24",
+    "Jan-25",
+    "Feb-25",
+    "Mar-25",
+    "Apr-25",
+    "May-25",
+    "Jun-25",
+    "Jul-25",
+    "Aug-25",
+    "Sep-25",
+    "Oct-25",
+    "Nov-25",
+    "Dec-25"
+  ],
+  "cohort": {
+    "School A": {
+      "population": 1850,
+      "monthly": [
+        3075,
+        1810,
+        3256,
+        3657,
+        3073,
+        3320,
+        2000,
+        2002,
+        2907,
+        3403,
+        3319,
+        1573,
+        1778,
+        1701,
+        1851,
+        1894,
+        3425,
+        3053,
+        3190,
+        1591,
+        3680,
+        2500,
+        1475,
+        2535,
+        1561,
+        3303,
+        1500,
+        1600,
+        2726,
+        2712,
+        3438,
+        2976,
+        3182,
+        1625,
+        3035,
+        2854
+      ],
+      "totals": {
+        "2023": 33395,
+        "2024": 28674,
+        "2025": 30512
+      },
+      "kgPerStudent": {
+        "2023": 18.05,
+        "2024": 15.5,
+        "2025": 16.49
+      },
+      "avgKgPerStudent": 16.68,
+      "costPerStudent": {
+        "2023": 3249.0,
+        "2024": 2790.0,
+        "2025": 2968.2
+      },
+      "avgCostPerStudent": 3002.4,
+      "avgAnnualKg": 30860.3,
+      "energyPerStudent": 213.5,
+      "co2PerStudent": 50.04,
+      "totalCo2Tonnes": 92.58,
+      "totalCostAnnual": 5554854.0,
+      "completeness": 100.0
+    },
+    "School B": {
+      "population": 700,
+      "monthly": [
+        null,
+        911,
+        977,
+        null,
+        853,
+        850,
+        736,
+        801,
+        907,
+        null,
+        710,
+        null,
+        961,
+        733,
+        null,
+        751,
+        null,
+        744,
+        801,
+        755,
+        920,
+        900,
+        null,
+        null,
+        670,
+        850,
+        765,
+        549,
+        600,
+        705,
+        730,
+        716,
+        723,
+        696,
+        null,
+        null
+      ],
+      "totals": {
+        "2023": 6745,
+        "2024": 6565,
+        "2025": 7003
+      },
+      "kgPerStudent": {
+        "2023": 9.64,
+        "2024": 9.38,
+        "2025": 10.0
+      },
+      "avgKgPerStudent": 9.67,
+      "costPerStudent": {
+        "2023": 1735.2,
+        "2024": 1688.4,
+        "2025": 1800.0
+      },
+      "avgCostPerStudent": 1740.6,
+      "avgAnnualKg": 6771.0,
+      "energyPerStudent": 123.8,
+      "co2PerStudent": 29.01,
+      "totalCo2Tonnes": 20.31,
+      "totalCostAnnual": 1218780.0,
+      "completeness": 72.2
+    },
+    "School E": {
+      "population": 1500,
+      "monthly": [
+        2000,
+        null,
+        4000,
+        null,
+        2000,
+        2002,
+        2004,
+        2000,
+        2002,
+        2000,
+        null,
+        2000,
+        2002,
+        2000,
+        null,
+        null,
+        2001,
+        2000,
+        2000,
+        1500,
+        2000,
+        2001,
+        2004,
+        null,
+        4001,
+        2003,
+        null,
+        2000,
+        2001,
+        2000,
+        2000,
+        null,
+        2000,
+        2000,
+        2000,
+        null
+      ],
+      "totals": {
+        "2023": 20008,
+        "2024": 17508,
+        "2025": 20005
+      },
+      "kgPerStudent": {
+        "2023": 13.34,
+        "2024": 11.67,
+        "2025": 13.34
+      },
+      "avgKgPerStudent": 12.78,
+      "costPerStudent": {
+        "2023": 2401.2,
+        "2024": 2100.6,
+        "2025": 2401.2
+      },
+      "avgCostPerStudent": 2300.4,
+      "avgAnnualKg": 19173.7,
+      "energyPerStudent": 163.6,
+      "co2PerStudent": 38.34,
+      "totalCo2Tonnes": 57.52,
+      "totalCostAnnual": 3451266.0,
+      "completeness": 75.0
+    },
+    "School C": {
+      "population": 576,
+      "monthly": [
+        null,
+        1520,
+        1729,
+        null,
+        1741,
+        1605,
+        null,
+        1800,
+        1711,
+        null,
+        null,
+        null,
+        1982,
+        2012,
+        1200,
+        null,
+        1896,
+        null,
+        null,
+        1648,
+        null,
+        1819,
+        1603,
+        null,
+        1876,
+        null,
+        1500,
+        null,
+        850,
+        null,
+        1900,
+        null,
+        1340,
+        null,
+        null,
+        1850
+      ],
+      "totals": {
+        "2023": 10106,
+        "2024": 12159,
+        "2025": 9317
+      },
+      "kgPerStudent": {
+        "2023": 17.55,
+        "2024": 21.11,
+        "2025": 16.18
+      },
+      "avgKgPerStudent": 18.28,
+      "costPerStudent": {
+        "2023": 3159.0,
+        "2024": 3799.8,
+        "2025": 2912.4
+      },
+      "avgCostPerStudent": 3290.4,
+      "avgAnnualKg": 10527.3,
+      "energyPerStudent": 234.0,
+      "co2PerStudent": 54.84,
+      "totalCo2Tonnes": 31.58,
+      "totalCostAnnual": 1894914.0,
+      "completeness": 52.8
+    },
+    "School D": {
+      "population": 2042,
+      "monthly": [
+        null,
+        1866,
+        837,
+        null,
+        905,
+        1678,
+        724,
+        null,
+        922,
+        882,
+        null,
+        null,
+        659,
+        902,
+        1534,
+        null,
+        null,
+        832,
+        1483,
+        null,
+        850,
+        805,
+        null,
+        null,
+        760,
+        777,
+        1521,
+        null,
+        601,
+        1200,
+        601,
+        604,
+        800,
+        800,
+        null,
+        null
+      ],
+      "totals": {
+        "2023": 7814,
+        "2024": 7065,
+        "2025": 7664
+      },
+      "kgPerStudent": {
+        "2023": 3.83,
+        "2024": 3.46,
+        "2025": 3.75
+      },
+      "avgKgPerStudent": 3.68,
+      "costPerStudent": {
+        "2023": 689.4,
+        "2024": 622.8,
+        "2025": 675.0
+      },
+      "avgCostPerStudent": 662.4,
+      "avgAnnualKg": 7514.3,
+      "energyPerStudent": 47.1,
+      "co2PerStudent": 11.04,
+      "totalCo2Tonnes": 22.54,
+      "totalCostAnnual": 1352574.0,
+      "completeness": 63.9
+    }
+  },
+  "portfolio": [
+    {
+      "label": "School A",
+      "totalKg3yr": 92581,
+      "core": true
+    },
+    {
+      "label": "Site 01",
+      "totalKg3yr": 66789,
+      "core": false
+    },
+    {
+      "label": "School E",
+      "totalKg3yr": 57521,
+      "core": true
+    },
+    {
+      "label": "Site 02",
+      "totalKg3yr": 40014,
+      "core": false
+    },
+    {
+      "label": "Site 03",
+      "totalKg3yr": 33978,
+      "core": false
+    },
+    {
+      "label": "School C",
+      "totalKg3yr": 31582,
+      "core": true
+    },
+    {
+      "label": "Site 04",
+      "totalKg3yr": 23339,
+      "core": false
+    },
+    {
+      "label": "School D",
+      "totalKg3yr": 22543,
+      "core": true
+    },
+    {
+      "label": "Site 05",
+      "totalKg3yr": 22158,
+      "core": false
+    },
+    {
+      "label": "Site 06",
+      "totalKg3yr": 21953,
+      "core": false
+    },
+    {
+      "label": "Site 07",
+      "totalKg3yr": 20704,
+      "core": false
+    },
+    {
+      "label": "School B",
+      "totalKg3yr": 20313,
+      "core": true
+    },
+    {
+      "label": "Site 08",
+      "totalKg3yr": 20017,
+      "core": false
+    },
+    {
+      "label": "Site 09",
+      "totalKg3yr": 18846,
+      "core": false
+    },
+    {
+      "label": "Site 10",
+      "totalKg3yr": 17446,
+      "core": false
+    },
+    {
+      "label": "Site 11",
+      "totalKg3yr": 13613,
+      "core": false
+    },
+    {
+      "label": "Site 12",
+      "totalKg3yr": 12843,
+      "core": false
+    },
+    {
+      "label": "Site 13",
+      "totalKg3yr": 11682,
+      "core": false
+    },
+    {
+      "label": "Site 14",
+      "totalKg3yr": 10868,
+      "core": false
+    },
+    {
+      "label": "Site 15",
+      "totalKg3yr": 9526,
+      "core": false
+    },
+    {
+      "label": "Site 16",
+      "totalKg3yr": 8962,
+      "core": false
+    },
+    {
+      "label": "Site 17",
+      "totalKg3yr": 8881,
+      "core": false
+    },
+    {
+      "label": "Site 18",
+      "totalKg3yr": 8386,
+      "core": false
+    },
+    {
+      "label": "Site 19",
+      "totalKg3yr": 7944,
+      "core": false
+    },
+    {
+      "label": "Site 20",
+      "totalKg3yr": 5646,
+      "core": false
+    },
+    {
+      "label": "Site 21",
+      "totalKg3yr": 5236,
+      "core": false
+    },
+    {
+      "label": "Site 22",
+      "totalKg3yr": 4185,
+      "core": false
+    },
+    {
+      "label": "Site 23",
+      "totalKg3yr": 2968,
+      "core": false
+    }
+  ],
+  "constants": {
+    "pricePerKg": 180,
+    "lhvKwhPerKg": 12.8,
+    "efKgCo2PerKg": 3.0
+  }
+}
