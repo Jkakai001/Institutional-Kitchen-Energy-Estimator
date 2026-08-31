@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Institutional Kitchen Energy Decision Report</title>
+<style>
+  @page { size: A4; margin: 2.2cm 2.2cm 2.2cm 2.5cm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #172033; font-size: 11pt; line-height: 1.55; max-width: 18cm; margin: 0 auto; }
+  h1 { color: #243b6b; font-size: 24pt; line-height: 1.2; margin: 0 0 14pt; }
+  h2 { color: #243b6b; font-size: 16pt; margin: 22pt 0 8pt; border-bottom: 1px solid #ccd5e5; padding-bottom: 4pt; }
+  h3 { color: #2d4578; font-size: 12.5pt; margin: 15pt 0 5pt; }
+  p { margin: 0 0 9pt; text-align: justify; }
+  ul, ol { margin: 4pt 0 10pt 22pt; }
+  li { margin: 0 0 5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10pt 0 15pt; font-size: 9.5pt; }
+  th { background: #243b6b; color: white; text-align: left; font-weight: bold; padding: 7pt 6pt; border: 1px solid #243b6b; }
+  td { padding: 6pt; border: 1px solid #cdd5e2; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f7fb; }
+  .cover { text-align: center; padding-top: 150pt; page-break-after: always; }
+  .cover h1 { font-size: 28pt; text-align: center; }
+  .cover .subtitle { font-size: 15pt; color: #536079; margin: 15pt auto 50pt; text-align: center; }
+  .cover .meta { font-size: 11pt; line-height: 1.8; text-align: center; }
+  .callout { background: #eef4ff; border-left: 5px solid #4263eb; padding: 10pt 12pt; margin: 12pt 0; }
+  .warning { background: #fff6df; border-left: 5px solid #f59f00; padding: 10pt 12pt; margin: 12pt 0; }
+  .small { font-size: 9pt; color: #626d82; }
+  .toc p { margin: 4pt 0; text-align: left; }
+  .page-break { page-break-before: always; }
+  .number { text-align: right; white-space: nowrap; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>Institutional Kitchen Energy Decision Report</h1>
+  <p class="subtitle">Comparative assessment of LPG, firewood, and solar/electric cooking systems</p>
+  <p class="meta">
+    Planning institution: 1,500 students<br>
+    Data period: 2023–2025<br>
+    Analysis horizon: 10 years<br>
+    Report date: 31 August 2026
+  </p>
+</section>
+
+<h2>Executive Summary</h2>
+
+<p>This applied research report evaluates LPG, firewood, and solar/electric cooking systems for a 1,500-student institution serving three meals per day over 190 school days. The assessment combines anonymized institutional observations, engineering assumptions, lifecycle financial analysis, emissions accounting, sensitivity analysis, multi-criteria decision analysis, and Monte Carlo simulation.</p>
+
+<p>Under the dashboard's default empirical-scaling assumptions, solar/electric ranks first with a decision score of <strong>76.8/100</strong>, compared with firewood at 50.8 and LPG at 28.1. The default solar/electric case has an annual operating cost of KES 21,285, a levelized cost of cooking of KES 0.34 per meal, a positive NPV of KES 7.90 million relative to firewood, and a simple payback period of 1.1 years. It also produces zero direct operating emissions where the electricity is supplied entirely by solar generation.</p>
+
+<div class="warning"><strong>Critical qualification:</strong> the solar/electric benchmark scales to only 709.5 kWh per year, whereas the bottom-up model estimates 213,750 kWh per year of useful cooking demand. At 80% efficiency, a fully electric kitchen would require approximately 267,188 kWh per year—about 377 times the empirical default. The solar observations therefore appear to cover only a partial load or a different service boundary. The default ranking is promising but is not yet sufficient for full-scale procurement.</div>
+
+<p>The recommended course is a stage-gated solar/electric pilot supported by LPG backup. Before capital approval, the institution should complete a kitchen energy audit, define the measured service boundary, correct the two-pot capacity gap, obtain performance-based supplier designs, and re-run the model using metered, service-equivalent demand.</p>
+
+<h2>Contents</h2>
+<div class="toc">
+  <p>1. Introduction</p>
+  <p>2. Problem Statement</p>
+  <p>3. Data</p>
+  <p>4. Methodology</p>
+  <p>5. Results and Findings</p>
+  <p>6. Recommendations</p>
+  <p>7. Conclusion</p>
+</div>
+
+<h2 class="page-break">1. Introduction</h2>
+
+<p>Institutional kitchens must provide reliable meal service while controlling energy expenditure, protecting staff and students, and reducing environmental impacts. In many schools, cooking energy represents a substantial recurring cost. Firewood can have low apparent capital requirements but creates fuel-handling, air-quality, sustainability, and emissions concerns. LPG offers controllability and operational reliability but is exposed to fuel-price volatility and produces direct carbon dioxide emissions. Solar/electric cooking can reduce on-site emissions and fuel dependence, but it requires adequate electrical infrastructure, correctly sized appliances and generation, storage or backup arrangements, and higher initial investment.</p>
+
+<p>This study uses the Institutional Kitchen Energy Estimator dashboard to assess these trade-offs for a normalized institution of 1,500 students. It examines energy demand, equipment capacity, annual operating costs, lifecycle economics, direct emissions, evidence quality, and uncertainty. The purpose is not to replace detailed engineering design; it is to identify the most promising transition pathway and the evidence required before an investment decision.</p>
+
+<h3>1.1 Study objective</h3>
+
+<p>The main objective is to compare LPG, firewood, and solar/electric cooking systems and recommend a financially, environmentally, and operationally appropriate pathway for an institutional kitchen.</p>
+
+<h3>1.2 Specific objectives</h3>
+
+<ol>
+  <li>Estimate annual meal-service demand and assess whether the configured cooking capacity is sufficient.</li>
+  <li>Compare annual consumption, operating costs, input energy, and direct operating emissions.</li>
+  <li>Evaluate lifecycle cost, net present value, payback, internal rate of return, and financing requirements.</li>
+  <li>Test the sensitivity and uncertainty of a transition from firewood to the preferred alternative.</li>
+  <li>Assess the strength and limitations of the evidence behind each technology.</li>
+  <li>Develop practical recommendations and an implementation pathway.</li>
+</ol>
+
+<h3>1.3 Research questions</h3>
+
+<ol>
+  <li>Which technology has the lowest annual and lifecycle cost under the dashboard's default assumptions?</li>
+  <li>Which technology has the lowest direct operating emissions?</li>
+  <li>Can the configured kitchen meet the required meal-service capacity?</li>
+  <li>How robust is the preferred option to changes in demand, fuel prices, discount rate, and setup cost?</li>
+  <li>Is the available evidence sufficiently complete and comparable to support procurement?</li>
+</ol>
+
+<h2>2. Problem Statement</h2>
+
+<p>Institutional cooking decisions are frequently made using fuel expenditure or equipment price alone. This can obscure differences in cooking efficiency, useful energy delivered, asset life, maintenance, financing, emissions, reliability, and the number of meals actually served. It can also lead to comparisons between technologies that do not provide equivalent service.</p>
+
+<p>The dashboard addresses part of this problem by bringing financial, energy, environmental, and operational indicators into one decision-support model. However, the source data has uneven coverage: the LPG dataset contains five schools with varying monthly completeness; the firewood dataset contains only three sites and only one enrollment value; and the solar/electric dataset contains three sites with very low recorded electricity use relative to the modeled kitchen demand.</p>
+
+<p>The applied decision problem is therefore twofold. First, the institution must identify the technology with the best potential performance. Second, it must determine whether the available evidence compares the technologies at an equivalent level of meal service. Without this validation, apparently attractive cost and payback results may be caused by incomplete measurement rather than genuine system performance.</p>
+
+<h2>3. Data</h2>
+
+<h3>3.1 Data sources</h3>
+
+<p>The analysis uses the anonymized dataset bundled with the Institutional Kitchen Energy Estimator. The data was extracted from an updated capstone workbook and transformed into a structured JSON file for the dashboard. Institution names were replaced with generic labels. The dataset covers 2023, 2024, and 2025.</p>
+
+<table>
+  <tr><th>Dataset</th><th>Coverage</th><th>Main variables</th><th>Main limitation</th></tr>
+  <tr><td>LPG</td><td>5 schools; monthly and annual records for 2023–2025</td><td>Enrollment, monthly LPG use, annual totals, installation cost</td><td>Average monthly completeness is 72.8%</td></tr>
+  <tr><td>Firewood</td><td>3 observed sites</td><td>Annual consumption, annual cost, price per kg, cooking points</td><td>Enrollment is available for only one site</td></tr>
+  <tr><td>Solar/electric</td><td>3 observed sites</td><td>Electricity use, annual cost, tariff, installation cost, enrollment</td><td>Measured loads appear to cover only a small part of full cooking demand</td></tr>
+</table>
+
+<h3>3.2 Planning constants and default assumptions</h3>
+
+<table>
+  <tr><th>Input</th><th>LPG</th><th>Firewood</th><th>Solar/electric</th></tr>
+  <tr><td>Energy basis</td><td class="number">12.8 kWh/kg</td><td class="number">4.0 kWh/kg</td><td class="number">1.0 kWh/kWh</td></tr>
+  <tr><td>Direct emissions factor</td><td class="number">3.00 kg CO2/kg</td><td class="number">1.75 kg CO2/kg</td><td class="number">0 kg CO2/kWh*</td></tr>
+  <tr><td>Assumed efficiency</td><td class="number">55%</td><td class="number">20%</td><td class="number">80%</td></tr>
+  <tr><td>Unit price</td><td class="number">KES 180/kg</td><td class="number">KES 20/kg</td><td class="number">KES 30/kWh</td></tr>
+  <tr><td>Default setup cost</td><td class="number">KES 1.76m</td><td class="number">KES 0</td><td class="number">KES 1.65m</td></tr>
+  <tr><td>Asset life</td><td class="number">10 years</td><td class="number">5 years</td><td class="number">15 years</td></tr>
+</table>
+
+<p class="small">*The zero-emissions factor applies only to solar generation. Grid electricity or generator backup requires the applicable emissions factor.</p>
+
+<p>The institutional planning scenario uses 1,500 students, three meals per day, 190 school days per year, four cooking pots, 250 servings per pot, one batch per meal, and 0.25 kWh of useful cooking energy per meal. The lifecycle analysis uses a 10-year period and a 10% discount rate. Loan calculations use 12% annual interest over five years. Default maintenance cost is zero for all options.</p>
+
+<h3>3.3 Data preparation and quality</h3>
+
+<p>Annual LPG values were normalized by enrollment to derive consumption per student. The default LPG quantity uses a population-weighted benchmark scaled to 1,500 students. Firewood consumption was normalized using the only observation with available enrollment, while the unit price uses the observed median. Solar/electric consumption was normalized using the median annual consumption per student; the tariff and installation cost use observed benchmark values.</p>
+
+<p>Null monthly observations were retained as missing rather than replaced with estimated values. This avoids creating false precision, but it means some annual patterns may reflect incomplete recording. Wide ranges and inconsistent measurement boundaries were treated as evidence limitations and considered explicitly in the interpretation.</p>
+
+<h2>4. Methodology</h2>
+
+<h3>4.1 Research design and rationale</h3>
+
+<p>The study uses a <strong>quantitative applied research methodology</strong> with retrospective observational data, engineering calculations, financial modeling, emissions accounting, and decision analysis. A quantitative approach is appropriate because the research questions require measurable comparisons of consumption, cost, capacity, emissions, lifecycle value, and uncertainty. The study is applied because its purpose is to support a practical institutional investment decision rather than to test a purely theoretical relationship.</p>
+
+<p>The methodology combines an empirical scaling model with a bottom-up engineering model. The empirical model reflects observed institutional use and provides a benchmark anchored in real records. The engineering model estimates the energy required to deliver a defined number of meals. Using both is necessary because observed fuel use alone may not represent equivalent cooking service, while engineering assumptions alone may not reflect actual operating behavior. The divergence between the two models is treated as a finding rather than concealed through forced reconciliation.</p>
+
+<h3>4.2 Tools</h3>
+
+<ul>
+  <li><strong>Spreadsheet source:</strong> the updated capstone workbook containing institutional observations.</li>
+  <li><strong>Python and openpyxl:</strong> used by the project extraction script to read the workbook, anonymize labels, validate values, calculate summaries, and generate the structured dataset.</li>
+  <li><strong>JSON dataset:</strong> used as the reproducible data layer for the dashboard.</li>
+  <li><strong>JavaScript dashboard:</strong> used to calculate scenario results, lifecycle metrics, sensitivity, evidence confidence, multi-criteria scores, and deterministic Monte Carlo risk.</li>
+  <li><strong>Document analysis:</strong> dashboard calculations were independently reproduced and rounded for presentation in this report.</li>
+</ul>
+
+<h3>4.3 Analytical procedures</h3>
+
+<p><strong>Step 1: Define the institutional scenario.</strong> Annual meals were calculated as students multiplied by meals per day and school days per year. Required pots were calculated by dividing the student population by servings per pot and batches per meal, then rounding upward.</p>
+
+<p><strong>Step 2: Estimate annual consumption.</strong> In empirical mode, annual consumption equals the sum of the benchmark term quantities scaled by the ratio of scenario students to the 1,500-student baseline. In engineering mode, annual fuel or electricity demand is:</p>
+
+<div class="callout center"><strong>Annual consumption = annual meals × useful energy per meal ÷ (energy content × conversion efficiency)</strong></div>
+
+<p><strong>Step 3: Calculate operating performance.</strong> Annual fuel cost equals annual consumption multiplied by the unit price. Annual input energy equals consumption multiplied by energy content. Direct operating emissions equal consumption multiplied by the technology emissions factor. Results were also divided by students and annual meals to support comparable reporting.</p>
+
+<p><strong>Step 4: Calculate lifecycle economics.</strong> Setup cost, replacement cost, fuel cost, and maintenance were discounted over 10 years. Levelized cost of cooking was calculated as the present value of total lifecycle cost divided by the present value of meals served. NPV was calculated as the difference between the present-value cost of firewood and that of the alternative. Simple payback divided incremental setup cost by annual operating savings. IRR was estimated from the incremental investment and recurring savings. Loan payments used a standard amortizing-loan formula.</p>
+
+<p><strong>Step 5: Conduct sensitivity analysis.</strong> Transition NPV from firewood to the preferred alternative was recalculated using ±20% changes in target fuel price, baseline fuel price, setup cost, and institutional demand. The discount rate was tested at 8% and 12%.</p>
+
+<p><strong>Step 6: Conduct uncertainty analysis.</strong> The dashboard ran 600 reproducible simulations. Fuel prices varied with a 15% standard deviation, demand with an 8% standard deviation, and target setup cost with a 10% standard deviation, subject to model limits. The distribution was summarized using the probability of positive NPV, median, P10, and P90 values.</p>
+
+<p><strong>Step 7: Rank alternatives.</strong> Multi-criteria decision analysis combined lifecycle cost (40%), direct carbon emissions (25%), upfront capital (20%), and provisional operational reliability (15%). Lower cost, carbon, and capital received higher normalized scores. Reliability used dashboard planning values of 82 for LPG, 52 for firewood, and 70 for solar/electric.</p>
+
+<p><strong>Step 8: Assess evidence confidence.</strong> Confidence scores were based on the number and completeness of observed records. LPG received the highest confidence because it had multi-year observations for five schools. Firewood and solar/electric received lower scores because of small samples and incomplete comparability.</p>
+
+<h3>4.4 Ethical considerations</h3>
+
+<p>The source institutions are anonymized as School A–E and generic site identifiers. The dataset contains operational energy information and does not contain student names, staff names, contact information, or other direct personal identifiers. Reporting is conducted at institution or technology level to reduce disclosure risk.</p>
+
+<p>Responsible interpretation is also an ethical requirement. The analysis distinguishes measured values from editable planning assumptions, reports missing and incomplete data, and avoids presenting modeled outcomes as guaranteed performance. The solar/electric recommendation is explicitly qualified because an uncritical interpretation could lead to under-sized infrastructure, service failure, or misallocation of institutional funds. Supplier selection and future data collection should follow applicable procurement, consent, data-governance, occupational-safety, and environmental requirements.</p>
+
+<h3>4.5 Methodological limitations</h3>
+
+<ul>
+  <li>The model is decision support and not a detailed engineering design.</li>
+  <li>Technologies are not fully service-equivalent under the empirical default quantities.</li>
+  <li>Default maintenance cost is zero and may understate lifecycle cost.</li>
+  <li>Firewood normalization relies on one site with enrollment data.</li>
+  <li>Solar/electric measurement boundaries are unclear.</li>
+  <li>Reliability scores and uncertainty ranges are provisional planning assumptions.</li>
+  <li>Direct emissions do not include lifecycle impacts, black carbon, or grid and generator emissions.</li>
+</ul>
+
+<h2>5. Results and Findings</h2>
+
+<h3>5.1 Demand and kitchen capacity</h3>
+
+<p>The institution is modeled to serve <strong>855,000 meals per year</strong>. At 0.25 kWh of useful energy per meal, useful cooking demand is <strong>213.75 MWh per year</strong>. Six pots are required to serve 1,500 students in one meal cycle. The configured four pots can serve approximately 1,000 students, producing a <strong>two-pot capacity gap</strong>.</p>
+
+<h3>5.2 Default technology results</h3>
+
+<table>
+  <tr><th>Result</th><th>LPG</th><th>Firewood</th><th>Solar/electric</th></tr>
+  <tr><td>Annual consumption</td><td class="number">16,837.2 kg</td><td class="number">78,750 kg</td><td class="number">709.5 kWh</td></tr>
+  <tr><td>Annual operating cost</td><td class="number">KES 3,030,696</td><td class="number">KES 1,575,000</td><td class="number">KES 21,285</td></tr>
+  <tr><td>Cost per student/year</td><td class="number">KES 2,020</td><td class="number">KES 1,050</td><td class="number">KES 14</td></tr>
+  <tr><td>Input energy</td><td class="number">215.52 MWh</td><td class="number">315.00 MWh</td><td class="number">0.71 MWh</td></tr>
+  <tr><td>Direct emissions</td><td class="number">50.51 tCO2/year</td><td class="number">137.81 tCO2/year</td><td class="number">0 tCO2/year*</td></tr>
+  <tr><td>10-year present-value cost</td><td class="number">KES 20.38m</td><td class="number">KES 9.68m</td><td class="number">KES 1.78m</td></tr>
+  <tr><td>Levelized cost of cooking</td><td class="number">KES 3.88/meal</td><td class="number">KES 1.84/meal</td><td class="number">KES 0.34/meal</td></tr>
+  <tr><td>NPV versus firewood</td><td class="number">–KES 10.70m</td><td class="number">KES 0</td><td class="number">+KES 7.90m</td></tr>
+  <tr><td>Simple payback</td><td class="number">None</td><td class="number">Baseline</td><td class="number">1.1 years</td></tr>
+  <tr><td>Estimated IRR</td><td class="number">None</td><td class="number">Baseline</td><td class="number">94%</td></tr>
+  <tr><td>Five-year loan payment</td><td class="number">KES 39,150/month</td><td class="number">KES 0</td><td class="number">KES 36,703/month</td></tr>
+</table>
+
+<p>Under the default inputs, solar/electric reduces annual operating cost by approximately KES 1.55 million, or 98.6%, relative to firewood and avoids 137.8 tCO2 per year of direct emissions. Relative to LPG, it reduces operating cost by approximately KES 3.01 million, or 99.3%, and avoids 50.5 tCO2 per year.</p>
+
+<h3>5.3 Multi-criteria ranking</h3>
+
+<table>
+  <tr><th>Rank</th><th>Technology</th><th>Decision score</th><th>Interpretation</th></tr>
+  <tr><td class="number">1</td><td>Solar/electric</td><td class="number"><strong>76.8/100</strong></td><td>Best default cost and carbon result; evidence and sizing require validation</td></tr>
+  <tr><td class="number">2</td><td>Firewood</td><td class="number"><strong>50.8/100</strong></td><td>Low assumed capital, but highest direct emissions and low reliability</td></tr>
+  <tr><td class="number">3</td><td>LPG</td><td class="number"><strong>28.1/100</strong></td><td>Strong reliability and evidence, but highest default lifecycle cost</td></tr>
+</table>
+
+<h3>5.4 Sensitivity and uncertainty</h3>
+
+<table>
+  <tr><th>Variable</th><th>Low-assumption NPV</th><th>High-assumption NPV</th></tr>
+  <tr><td>Institutional demand (–20% / +20%)</td><td class="number">KES 5.99m</td><td class="number">KES 9.81m</td></tr>
+  <tr><td>Firewood price (–20% / +20%)</td><td class="number">KES 5.96m</td><td class="number">KES 9.83m</td></tr>
+  <tr><td>Discount rate (8% / 12%)</td><td class="number">KES 8.78m</td><td class="number">KES 7.13m</td></tr>
+  <tr><td>Solar setup cost (–20% / +20%)</td><td class="number">KES 8.23m</td><td class="number">KES 7.57m</td></tr>
+  <tr><td>Solar/electric tariff (–20% / +20%)</td><td class="number">KES 7.92m</td><td class="number">KES 7.87m</td></tr>
+</table>
+
+<p>All 600 modeled risk simulations produced a positive transition NPV. The median NPV was KES 7.84 million, with a P10 value of KES 5.78 million and a P90 value of KES 10.24 million. These results are robust within the dashboard's stated variation ranges. They do not test the much larger uncertainty concerning the solar/electric service boundary.</p>
+
+<h3>5.5 Benchmark findings</h3>
+
+<p><strong>LPG:</strong> total consumption across the five-school cohort fell from 78,068 kg in 2023 to 71,971 kg in 2024, then increased to 74,501 kg in 2025. Average annual use ranges from 3.68 to 18.28 kg per student, with a median of 12.78 kg. The default 11.22 kg per student is a population-weighted value. Monthly completeness averages 72.8%, so variation should not be attributed to stove efficiency alone.</p>
+
+<p><strong>Firewood:</strong> annual use ranges from 21,000 to 300,000 kg and prices from KES 3.33 to KES 25 per kg. Only one site has enrollment data. The default 52.5 kg per student and 78,750 kg institutional total therefore depend on a single normalized observation.</p>
+
+<p><strong>Solar/electric:</strong> annual use ranges from 236.3 to 624.4 kWh across three sites, while installation costs range from KES 1.45 million to KES 2.20 million. These electricity quantities are too small to represent full institutional cooking demand without further explanation.</p>
+
+<h3>5.6 Evidence confidence</h3>
+
+<table>
+  <tr><th>Technology</th><th>Confidence score</th><th>Interpretation</th></tr>
+  <tr><td>LPG</td><td class="number">81%</td><td>Five measured schools, but monthly completeness varies</td></tr>
+  <tr><td>Solar/electric</td><td class="number">48%</td><td>Three sites; service boundary and demand comparability are uncertain</td></tr>
+  <tr><td>Firewood</td><td class="number">46%</td><td>Three sites; enrollment missing for two observations</td></tr>
+</table>
+
+<h3>5.7 Critical service-equivalence finding</h3>
+
+<p>After applying the dashboard efficiencies, LPG supplies approximately 118.5 MWh per year of useful energy, firewood supplies 63.0 MWh, and the solar/electric default supplies only 0.57 MWh. Compared with the modeled 213.75 MWh requirement, the default solar/electric quantity covers approximately <strong>0.27%</strong>. The default options therefore do not provide equal cooking service.</p>
+
+<p>When all technologies are instead sized to deliver the modeled useful demand, the indicative results change materially:</p>
+
+<table>
+  <tr><th>Engineering-sized result</th><th>LPG</th><th>Firewood</th><th>Solar/electric</th></tr>
+  <tr><td>Required annual consumption</td><td class="number">30,362 kg</td><td class="number">267,188 kg</td><td class="number">267,188 kWh</td></tr>
+  <tr><td>Annual operating cost</td><td class="number">KES 5.47m</td><td class="number">KES 5.34m</td><td class="number">KES 8.02m</td></tr>
+  <tr><td>Direct emissions</td><td class="number">91.09 tCO2</td><td class="number">467.58 tCO2</td><td class="number">0 tCO2*</td></tr>
+  <tr><td>Indicative LCOC</td><td class="number">KES 6.73/meal</td><td class="number">KES 6.25/meal</td><td class="number">KES 9.69/meal</td></tr>
+</table>
+
+<p>This stress test reverses the default cost ranking: solar/electric becomes the highest-cost option at KES 30 per kWh. It is not a final engineering design, because actual menus, equipment duty cycles, solar yield, storage, load diversity, and thermal losses have not been measured. It nevertheless shows that demand definition and service equivalence are the dominant uncertainties.</p>
+
+<h2>6. Recommendations</h2>
+
+<h3>6.1 Preferred decision pathway</h3>
+
+<p>Solar/electric should be adopted as the <strong>preferred technology for validation</strong>, not yet as an unconditional full-scale procurement recommendation. A hybrid configuration with LPG backup should be retained until metered evidence confirms peak capacity, annual energy use, uptime, and meal-service performance.</p>
+
+<h3>6.2 Priority actions</h3>
+
+<ol>
+  <li><strong>Complete a kitchen energy audit.</strong> Record menus, meals, batch sizes, cooking durations, peak simultaneous load, and energy use for at least one representative school term.</li>
+  <li><strong>Define the service boundary.</strong> Confirm whether the solar observations cover all cooking, selected appliances, water heating, or another partial load.</li>
+  <li><strong>Correct the capacity gap.</strong> Add two pot-equivalents or validate a multi-batch schedule that serves 1,500 students without delays.</li>
+  <li><strong>Obtain performance-based proposals.</strong> Require suppliers to state annual yield, peak capacity, storage autonomy, degradation, warranties, replacement costs, maintenance, and guaranteed meal throughput.</li>
+  <li><strong>Run a metered pilot.</strong> Measure kWh per meal, cost per meal, cooking time, uptime, food quality, staff acceptance, and backup fuel use.</li>
+  <li><strong>Re-run the financial model.</strong> Compare technologies at equal meal output and include maintenance, battery and inverter replacement, safety upgrades, tariff escalation, financing fees, and residual value.</li>
+  <li><strong>Verify emissions.</strong> Apply the actual shares of solar, grid, and backup electricity and assess firewood sustainability, indoor air pollution, and black-carbon impacts.</li>
+  <li><strong>Use approval gates.</strong> Authorize full deployment only after the pilot demonstrates safe capacity, acceptable uptime, affordable cost per meal, and positive NPV under conservative assumptions.</li>
+</ol>
+
+<h3>6.3 Monitoring indicators</h3>
+
+<ul>
+  <li>Meals and students served per day</li>
+  <li>kWh, LPG kg, and firewood kg per meal</li>
+  <li>Energy and total operating cost per meal</li>
+  <li>Peak electrical demand, solar coverage, storage performance, and backup share</li>
+  <li>Equipment uptime, cooking delays, and missed-service incidents</li>
+  <li>Maintenance cost, fault frequency, and repair time</li>
+  <li>Direct emissions per meal and indoor air-quality indicators</li>
+  <li>Staff safety, usability, and satisfaction</li>
+</ul>
+
+<h2>7. Conclusion</h2>
+
+<p>The dashboard identifies solar/electric cooking as the highest-ranked option under its default empirical assumptions. It offers the lowest modeled lifecycle cost, zero direct operating emissions under solar supply, a short payback period, and a positive NPV across the modeled sensitivity and uncertainty ranges. Firewood has a lower apparent capital requirement but performs poorly on emissions and reliability, while LPG provides a stronger evidence base and operational reliability but has the highest default lifecycle cost.</p>
+
+<p>However, the solar/electric benchmark does not represent energy use comparable with full institutional cooking demand. Its apparent financial advantage is therefore not yet decision-grade. The engineering-sized stress test demonstrates that the cost ranking can reverse when technologies are required to deliver equal useful energy.</p>
+
+<p>The appropriate conclusion is to proceed with a metered solar/electric pilot, retain LPG as operational backup, strengthen the firewood and electricity evidence base, and resolve the kitchen-capacity gap. Full investment should be approved only after service-equivalent demand, lifecycle costs, infrastructure requirements, and reliability have been verified through site-specific engineering and pilot data.</p>
+
+<p class="small"><strong>Source:</strong> Institutional Kitchen Energy Estimator dashboard and bundled anonymized dataset. Figures reproduce the dashboard's default formulas and may differ slightly because of rounding.</p>
+
+</body>
+</html>

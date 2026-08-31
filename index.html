@@ -108,7 +108,6 @@
   }
   .chip:hover{ border-color:var(--baseline); }
   .chip .lbl{ display:flex; align-items:center; gap:8px; }
-  .chip .ic{ font-size:15px; }
   .chip .tag{ font-size:10px; font-weight:700; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.03em; }
   .chip .sw{ width:9px; height:9px; border-radius:50%; background:var(--baseline); transition:background .15s; }
   .chip[data-active="true"]{ background:var(--wash); border-color:transparent; }
@@ -131,7 +130,7 @@
   .term-badge .tl{ font-size:9.5px; color:var(--ink-muted); font-weight:700; text-transform:uppercase; }
   .term-badge .tv{ font-size:11.5px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; }
   .term-badge.sel{ border-width:1.5px; }
-  .term-badge.outlier::after{ content:"⚠"; position:absolute; top:-5px; right:-3px; font-size:9px; }
+  .term-badge.outlier::after{ content:"!"; position:absolute; top:-5px; right:-3px; display:grid; place-items:center; width:13px; height:13px; border-radius:50%; background:var(--warn); color:#fff; font-size:8px; font-weight:900; }
 
   details.assump{ font-size:12px; color:var(--ink-2); }
   details.assump summary{ cursor:pointer; font-weight:700; color:var(--ink); font-size:12px; padding:4px 0; }
@@ -156,7 +155,6 @@
   .type-card.disabled{ opacity:0.72; }
   .type-card .th{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
   .type-card .th .name{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; }
-  .type-card .th .ic{ font-size:16px; }
   .type-card .th .refnote{ font-size:10px; font-weight:700; color:var(--ink-muted); text-transform:uppercase; }
   .stat-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
   .stat .k{ font-size:10.5px; color:var(--ink-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.03em; }
@@ -187,6 +185,8 @@
   .stack-legend{ display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-size:11.5px; color:var(--ink-2); }
   .stack-legend .li{ display:flex; align-items:center; gap:5px; }
   .stack-legend .sw{ width:8px; height:8px; border-radius:2px; }
+  .stack-axis{ display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; margin-top:7px; color:var(--ink-muted); font-size:8.5px; }
+  .stack-axis b{ text-align:center; color:var(--ink-2); font-size:8.5px; letter-spacing:.055em; }
   .comp-card + .comp-card{ margin-top:14px; }
   .comp-card .th{ display:flex; justify-content:space-between; font-size:12.5px; font-weight:700; margin-bottom:8px; }
   .comp-card .th .tot{ color:var(--ink-muted); font-weight:600; }
@@ -195,6 +195,7 @@
   .bar-label{ font-size:10.5px; fill:var(--ink-2); font-weight:700; font-variant-numeric:tabular-nums; }
   .cat-label{ font-size:11px; fill:var(--ink-2); font-weight:700; }
   .axis-muted{ font-size:9.5px; fill:var(--ink-muted); }
+  .axis-title{ font-size:9px; fill:var(--ink-2); font-weight:800; letter-spacing:.055em; }
   .gridline{ stroke:var(--hairline); stroke-width:1; }
   .baseline-l{ stroke:var(--baseline); stroke-width:1; }
 
@@ -332,7 +333,6 @@
   .chip{ min-height:48px; border-radius:12px; padding:10px 12px; }
   .chip:focus-visible{ outline:3px solid rgba(111,140,255,.3); outline-offset:2px; }
   .chip[data-active="true"]{ border-color:color-mix(in srgb,var(--brand-2) 22%,var(--hairline)); }
-  .chip .ic{ width:26px; height:26px; display:grid; place-items:center; border-radius:8px; background:var(--surface); font-size:14px; }
   .chip .sw{
     position:relative; width:36px; height:20px; flex:0 0 36px; border-radius:999px;
     background:var(--baseline); box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); transition:background .2s ease;
@@ -391,7 +391,6 @@
   .type-card.disabled{ opacity:.66; box-shadow:none; }
   .type-card .th{ margin-bottom:16px; }
   .type-card .th .name{ font-size:14.5px; }
-  .type-card .th .ic{ width:30px; height:30px; display:grid; place-items:center; border-radius:9px; background:var(--surface-2); }
   .type-card .th .refnote{ padding:4px 7px; border-radius:999px; background:var(--surface-2); }
   .stat-grid{ gap:14px 12px; }
   .stat .k{ font-size:9.5px; letter-spacing:.065em; }
@@ -401,6 +400,7 @@
   .chart-panel{ padding:21px 22px 18px; }
   .chart-panel .ph{ margin-bottom:15px; }
   .panel-title{ font-size:14px; letter-spacing:-.01em; }
+  .panel-title:not(.d),.source-focus-title h3,.source-chart-caption>strong,.comp-card .th>span:first-child,.decision-head h3,.type-card .th .name{ text-transform:uppercase; letter-spacing:.055em; }
   .panel-title .d{ margin-top:4px; line-height:1.5; }
   .chart-grid3{ gap:12px; }
   .chart-grid3>div{ min-width:0; padding:12px 12px 5px; border:1px solid var(--hairline); border-radius:13px; background:var(--surface-2); }
@@ -426,7 +426,6 @@
   .source-focus{ padding:0; overflow:hidden; }
   .source-focus-head{ display:flex; justify-content:space-between; gap:18px; align-items:flex-start; padding:22px 24px 18px; }
   .source-focus-title{ display:flex; align-items:center; gap:12px; }
-  .source-focus-icon{ width:42px; height:42px; display:grid; place-items:center; border-radius:12px; font-size:19px; background:var(--focus-wash); }
   .source-focus-title h3{ font-size:17px; letter-spacing:-.02em; }
   .source-focus-title p{ color:var(--ink-muted); font-size:11.5px; margin-top:3px; }
   .source-status{ padding:5px 9px; border-radius:999px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.055em; background:var(--focus-wash); color:var(--focus-color); }
@@ -439,6 +438,7 @@
   .source-chart-wrap{ padding:18px 24px 8px; }
   .source-chart-caption{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:3px; }
   .source-chart-caption strong{ font-size:12px; }
+  .source-chart-caption strong span{ text-transform:none; letter-spacing:normal; }
   .source-chart-caption span{ color:var(--ink-muted); font-size:10.5px; }
   .source-insight{ margin:0 24px 22px; padding:11px 13px; border-radius:10px; background:var(--focus-wash); color:var(--ink-2); font-size:11.5px; }
   .source-insight b{ color:var(--focus-color); }
@@ -465,9 +465,13 @@
   .compare-row-head .amount{ color:var(--ink); font-weight:800; font-variant-numeric:tabular-nums; }
   .compare-track{ height:7px; overflow:hidden; border-radius:999px; background:var(--hairline); }
   .compare-fill{ height:100%; min-width:2px; width:var(--bar-width); border-radius:999px; background:var(--row-color); transition:width .25s ease; }
-  .compare-row.muted{ opacity:.42; }
+  .compare-row{ cursor:pointer; padding:3px; margin:-3px; border-radius:8px; }
+  .compare-row:hover,.compare-row:focus-visible{ background:var(--surface); outline:none; }
+  .compare-row.muted{ opacity:.72; }
   .comparison-note{ display:flex; align-items:center; gap:8px; margin-top:13px; color:var(--ink-muted); font-size:10.5px; }
   .comparison-note::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--baseline); }
+  .compare-axis{ display:grid; grid-template-columns:auto 1fr auto; gap:8px; align-items:center; margin-top:11px; color:var(--ink-muted); font-size:8px; }
+  .compare-axis b{ text-align:center; color:var(--ink-2); font-size:8px; letter-spacing:.05em; text-transform:uppercase; }
 
   .decision-suite{ display:flex; flex-direction:column; gap:14px; }
   .recommendation-panel{ position:relative; overflow:hidden; display:grid; grid-template-columns:1.35fr .65fr; gap:24px; padding:24px 26px; border-radius:18px; background:linear-gradient(120deg,#1b2846,#2d4578); color:#fff; box-shadow:0 16px 38px rgba(27,40,70,.2); }
@@ -506,6 +510,16 @@
   .finance-table th{ color:var(--ink-muted); font-size:8.5px; text-transform:uppercase; letter-spacing:.04em; }
   .finance-table td{ color:var(--ink-2); }
   .finance-table td:first-child{ color:var(--ink); font-weight:750; }
+  .bank-loan-controls{ display:grid; grid-template-columns:minmax(220px,.8fr) 1.2fr; gap:12px; align-items:end; margin-bottom:14px; }
+  .bank-loan-actions{ display:flex; gap:7px; flex-wrap:wrap; }
+  .bank-loan-actions button{ min-height:35px; padding:7px 10px; border:1px solid var(--hairline); border-radius:9px; background:var(--surface-2); color:var(--ink-2); font:750 9.5px var(--font-ui); cursor:pointer; }
+  .bank-loan-actions button:hover{ border-color:var(--brand-2); color:var(--brand-2); }
+  .bank-summary{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-bottom:13px; }
+  .bank-best{ color:var(--solar); font-weight:800; }
+  #bankFinancePanel .finance-table th:nth-child(2),#bankFinancePanel .finance-table td:nth-child(2){ text-align:left; }
+  .bank-rate-source{ color:var(--brand-2); text-decoration:none; font-weight:750; }
+  .bank-rate-source:hover{ text-decoration:underline; }
+  .bank-rank{ display:inline-grid; place-items:center; width:19px; height:19px; border-radius:50%; background:var(--surface-2); color:var(--ink-muted); font-size:8.5px; font-weight:850; }
   .tornado{ display:flex; flex-direction:column; gap:9px; }
   .tornado-row{ display:grid; grid-template-columns:125px 1fr 76px; gap:9px; align-items:center; }
   .tornado-label{ color:var(--ink-2); font-size:10px; font-weight:700; }
@@ -575,6 +589,8 @@
     .recommendation-panel{ grid-template-columns:1fr; }
     .rec-score{ align-items:flex-start; }
     .mini-kpis,.risk-layout{ grid-template-columns:1fr 1fr; }
+    .bank-loan-controls{ grid-template-columns:1fr; }
+    .bank-summary{ grid-template-columns:1fr; }
     .report-actions{ align-items:flex-start; flex-direction:column; }
     .report-buttons{ width:100%; }
     .report-buttons button{ flex:1; }
@@ -596,13 +612,13 @@
 <div class="shell">
   <header class="top">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">↯</div>
+      <div class="brand-mark" aria-hidden="true">IK</div>
       <div class="brand-copy">
         <span class="eyebrow">Clean cooking planner</span>
         <h1>Institutional Kitchen Energy Estimator</h1>
       </div>
     </div>
-    <span class="sub">Grounded in 3 years of metered data · 5 schools</span>
+    <span class="sub" id="datasetSummary">Loading project dataset…</span>
   </header>
 
   <div class="layout">
@@ -648,7 +664,7 @@
         <div class="chip-row">
 
           <div class="chip" data-type="lpg" data-active="true" role="switch" aria-checked="true" tabindex="0">
-            <span class="lbl"><span class="ic">🛢️</span>LPG</span>
+            <span class="lbl">LPG</span>
             <span class="sw"></span>
           </div>
           <div class="subform open" id="form-lpg">
@@ -668,28 +684,28 @@
           </div>
 
           <div class="chip" data-type="firewood" data-active="false" role="switch" aria-checked="false" tabindex="0">
-            <span class="lbl"><span class="ic">🔥</span>Firewood</span>
-            <span class="tag">reference</span><span class="sw"></span>
+            <span class="lbl">Firewood</span>
+            <span class="tag">3-site benchmark</span><span class="sw"></span>
           </div>
           <div class="subform" id="form-firewood">
             <div class="field">
               <span class="fl">Term<span class="derived" id="fw-tonnes">≈ 0 t this term</span></span>
-              <select id="fw-termSel">
+              <select id="firewood-termSel">
                 <option value="0">Term 1</option><option value="1">Term 2</option>
                 <option value="2">Term 3</option><option value="3">Term 4</option>
               </select>
             </div>
-            <div class="field"><span class="fl">Amount this term (kg)</span><input type="number" id="fw-termAmt" min="0" step="100"></div>
-            <div class="term-badges" id="fw-badges"></div>
-            <div class="field"><span class="fl">Per year (computed)<span class="derived" id="fw-year">—</span></span></div>
-            <div class="field"><span class="fl">Price / kg (KES)</span><input type="number" id="fw-price" min="0" step="0.5" value="20"></div>
-            <div class="field"><span class="fl">Maintenance / term (KES)</span><input type="number" id="fw-maint" min="0" step="500" value="0"></div>
-            <div class="field"><span class="fl">Setup cost (KES, one-time)</span><input type="number" id="fw-setup" min="0" step="1000" value="0" placeholder="stove, kitchen…"></div>
+            <div class="field"><span class="fl">Amount this term (kg)</span><input type="number" id="firewood-termAmt" min="0" step="100"></div>
+            <div class="term-badges" id="firewood-badges"></div>
+            <div class="field"><span class="fl">Per year (computed)<span class="derived" id="firewood-year">—</span></span></div>
+            <div class="field"><span class="fl">Price / kg (KES)</span><input type="number" id="firewood-price" min="0" step="0.5" value="20"></div>
+            <div class="field"><span class="fl">Maintenance / term (KES)</span><input type="number" id="firewood-maint" min="0" step="500" value="0"></div>
+            <div class="field"><span class="fl">Setup cost (KES, one-time)</span><input type="number" id="firewood-setup" min="0" step="1000" value="0" placeholder="stove, kitchen…"></div>
           </div>
 
           <div class="chip" data-type="solar" data-active="false" role="switch" aria-checked="false" tabindex="0">
-            <span class="lbl"><span class="ic">☀️</span>Solar / Electric</span>
-            <span class="tag">not configured</span><span class="sw"></span>
+            <span class="lbl">Solar / Electric</span>
+            <span class="tag">3-site benchmark</span><span class="sw"></span>
           </div>
           <div class="subform" id="form-solar">
             <div class="field">
@@ -762,16 +778,16 @@
         <summary>Assumptions &amp; sources</summary>
         <ul>
           <li><b>LPG</b> — 12.8 kWh/kg (LHV), 3.0 kg CO₂/kg (IPCC default). From the source monitoring dataset.</li>
-          <li><b>Firewood</b> — 4.0 kWh/kg (air-dried LHV), 1.75 kg CO₂/kg (IPCC non-renewable-biomass default). Reference consumption &amp; price (KES 20/kg) shown greyed-out until enabled — drawn from 2 schools' actual invoices, not universal.</li>
-          <li><b>Solar/Electric</b> — 0 kg CO₂/kWh (assumes solar-generated power). No verified consumption or tariff in the dataset — stays at 0 until you enter your own.</li>
-          <li><b>Measured benchmark</b> (LPG card + dashed chart lines) — the 5 schools with 3 years of metered data; dots show each school individually.</li>
+          <li id="firewoodSourceNote"><b>Firewood</b> — loading workbook observations…</li>
+          <li id="solarSourceNote"><b>Solar/Electric</b> — loading workbook observations…</li>
+          <li id="lpgSourceNote"><b>Measured benchmark</b> — loading workbook observations…</li>
           <li><b>Cost / meal</b> = total annual cost ÷ (students × meals/day × school days/year).</li>
           <li><b>Bottom-up demand</b> = annual meals × useful kWh/meal. Source consumption = useful demand ÷ (fuel LHV × stove efficiency).</li>
           <li><b>LCOC</b> discounts capital, replacements, fuel and maintenance over the analysis period, divided by discounted meals served.</li>
           <li><b>NPV</b> compares discounted lifecycle cost against firewood. IRR and payback use incremental setup investment and annual operating savings.</li>
           <li><b>Monte Carlo</b> uses 600 reproducible planning simulations with fuel-price, demand and setup-cost variation. Ranges are assumptions until observed uncertainty data is available.</li>
           <li><b>Decision ranking</b> normalizes lifecycle cost, carbon, capital and provisional reliability scores using the editable weights.</li>
-          <li>Outlier flag (⚠) fires when a term is &lt;40% or &gt;250% of that source's median non-zero term — a nudge to check for a data-entry slip or a closure, not a hard rule.</li>
+          <li>Outlier flag (!) appears when a term is &lt;40% or &gt;250% of that source's median non-zero term — a nudge to check for a data-entry slip or a closure, not a hard rule.</li>
           <li>Pot requirement = students ÷ (servings per pot batch × batches per meal), rounded up. A site survey is still required for equipment specification.</li>
         </ul>
       </details>
@@ -801,9 +817,9 @@
       <div class="scenario-strip" id="scenarioStrip" aria-label="Current scenario"></div>
 
       <div class="source-tabs" id="sourceTabs" role="tablist" aria-label="Choose an energy source to inspect">
-        <button type="button" data-source="lpg" role="tab" aria-selected="true" class="active" style="--tab-color:var(--lpg)">LPG</button>
+        <button type="button" data-source="lpg" role="tab" aria-selected="false" style="--tab-color:var(--lpg)">LPG</button>
         <button type="button" data-source="firewood" role="tab" aria-selected="false" style="--tab-color:var(--firewood)">Firewood</button>
-        <button type="button" data-source="solar" role="tab" aria-selected="false" style="--tab-color:var(--solar)">Solar / Electric</button>
+        <button type="button" data-source="solar" role="tab" aria-selected="true" class="active" style="--tab-color:var(--solar)">Solar / Electric</button>
       </div>
 
       <section class="panel source-focus" id="sourceFocus" aria-live="polite"></section>
@@ -811,7 +827,7 @@
       <div class="panel chart-panel">
         <div class="ph">
           <div>
-            <div class="panel-title">All-source comparison</div>
+            <div class="panel-title">ALL-SOURCE COMPARISON</div>
             <div class="panel-title d">A final side-by-side view of projected annual cost, useful energy and carbon impact for the selected enrollment.</div>
           </div>
         </div>
@@ -829,9 +845,33 @@
           <article class="panel decision-card" id="confidencePanel"></article>
           <article class="panel decision-card" id="mcdaPanel"></article>
           <article class="panel decision-card wide" id="riskPanel"></article>
+          <article class="panel decision-card wide" id="bankFinancePanel">
+            <div class="decision-head">
+              <div><h3>Kenyan bank financing comparison</h3><p>Indicative five-year reducing-balance loan estimates</p></div>
+              <span class="method-badge">Method 8</span>
+            </div>
+            <div class="bank-loan-controls">
+              <div class="field">
+                <span class="fl">Amount to borrow <span class="derived">KES</span></span>
+                <input type="number" id="bankLoanAmount" min="0" step="10000" value="1650000" inputmode="decimal">
+              </div>
+              <div class="bank-loan-actions" aria-label="Use a technology setup cost">
+                <button type="button" data-loan-source="solar">Use solar setup cost</button>
+                <button type="button" data-loan-source="lpg">Use LPG setup cost</button>
+              </div>
+            </div>
+            <div class="bank-summary" id="bankLoanSummary"></div>
+            <div style="overflow-x:auto">
+              <table class="finance-table">
+                <thead><tr><th>Rank</th><th>Bank</th><th>Annual rate</th><th>Monthly payment</th><th>Total paid (5y)</th><th>Total interest</th></tr></thead>
+                <tbody id="bankLoanRows"></tbody>
+              </table>
+            </div>
+            <p class="method-note">Estimates use 60 equal monthly payments and nominal annual rates on a reducing balance. KCB (17%) and Equity (16%) are user-specified planning rates. Absa, NCBA and Co-operative Bank use June 2026 bank-level average lending rates reported from CBK data. Actual offers depend on product, security and borrower risk; fees, insurance, taxes and rate changes are excluded. Sources: <a class="bank-rate-source" href="https://www.centralbank.go.ke/commercial-banks-weighted-average-rates/" target="_blank" rel="noopener">Central Bank of Kenya rates</a> and <a class="bank-rate-source" href="https://kenyanwallstreet.com/bank-rates-june-2026" target="_blank" rel="noopener">June 2026 bank comparison</a>.</p>
+          </article>
         </div>
         <div class="report-actions">
-          <div><b>Decision brief <span class="method-badge">Method 8</span></b><span>Export the current assumptions, calculations, recommendation and limitations.</span></div>
+          <div><b>Decision brief <span class="method-badge">Method 9</span></b><span>Export the current assumptions, calculations, recommendation and limitations.</span></div>
           <div class="report-buttons">
             <button type="button" id="downloadReport">Download report</button>
             <button type="button" id="printReport" class="primary">Print / Save PDF</button>
@@ -842,7 +882,7 @@
       <div class="panel chart-panel" id="paybackPanel">
         <div class="ph">
           <div>
-            <div class="panel-title">Cumulative cost &amp; payback</div>
+            <div class="panel-title">CUMULATIVE COST &amp; PAYBACK</div>
             <div class="panel-title d">Setup cost + (annual cost × years) — where lines cross is the break-even point.</div>
           </div>
           <div class="seg sm" id="segHorizon" style="width:140px;">
@@ -855,11 +895,11 @@
       </div>
 
       <div class="panel chart-panel">
-        <div class="panel-title">Cost composition</div>
+        <div class="panel-title">COST COMPOSITION</div>
         <div id="compositionHost" style="margin-top:12px;"></div>
       </div>
 
-      <footer class="note">Source: institutional LPG monitoring dataset (2023–2025) · firewood &amp; solar figures are principal-entered · all school identities anonymized</footer>
+      <footer class="note" id="datasetFooter">Source: updated institutional cooking-energy dataset · all school identities anonymized</footer>
     </main>
   </div>
 </div>
@@ -871,12 +911,19 @@
    constants
    ============================================================ */
 const TYPES = {
-  lpg:      { name:'LPG',      icon:'🛢️', color:'var(--lpg)',      unit:'kg', lhv:12.8, ef:3.0 },
-  firewood: { name:'Firewood', icon:'🔥', color:'var(--firewood)', unit:'kg', lhv:4.0, ef:1.75 },
-  solar:    { name:'Solar / Electric', icon:'☀️', color:'var(--solar)', unit:'kWh', lhv:1, ef:0 },
+  lpg:      { name:'LPG', color:'var(--lpg)', unit:'kg', lhv:12.8, ef:3.0 },
+  firewood: { name:'Firewood', color:'var(--firewood)', unit:'kg', lhv:4.0, ef:1.75 },
+  solar:    { name:'Solar / Electric', color:'var(--solar)', unit:'kWh', lhv:1, ef:0 },
 };
 const ORDER = ['lpg','firewood','solar']; // CVD-safe trio: blue, orange, aqua
 const BASE_STUDENTS = 1500;
+const BANK_FINANCE_RATES = [
+  {name:'Absa Bank Kenya', rate:0.1348, basis:'CBK-reported June 2026 average'},
+  {name:'NCBA Bank Kenya', rate:0.1457, basis:'CBK-reported June 2026 average'},
+  {name:'Co-operative Bank', rate:0.1508, basis:'CBK-reported June 2026 average'},
+  {name:'Equity Bank Kenya', rate:0.16, basis:'User-specified planning rate'},
+  {name:'KCB Bank Kenya', rate:0.17, basis:'User-specified planning rate'},
+];
 
 const fmt = (n, d=0) => Number(n||0).toLocaleString('en-US', {maximumFractionDigits:d, minimumFractionDigits:d});
 const $ = (id) => document.getElementById(id);
@@ -909,7 +956,8 @@ function svgEl(tag, attrs){
    state
    ============================================================ */
 const state = {
-  students: 1500, meals: 3, pots: 4, schoolDays: 190, horizon: 10, focus: 'lpg', scaleStudents: true,
+  students: 1500, meals: 3, pots: 4, schoolDays: 190, horizon: 10, focus: 'solar', scaleStudents: true,
+  bankLoanAmount:1650000,
   modelMode:'scaled', usefulMeal:0.25, servingsPot:250, batchesMeal:1,
   analysisYears:10, discountRate:0.10, loanRate:0.12, loanYears:5,
   efficiency:{lpg:0.55,firewood:0.20,solar:0.80},
@@ -924,6 +972,7 @@ const state = {
   },
 };
 let BENCHMARK = null;
+let DATASET = null;
 let previousScenario = null;
 
 /* ============================================================
@@ -977,8 +1026,9 @@ function projectedTerms(key){
    generic bar chart (handles multi-item comparisons AND per-term views)
    ============================================================ */
 function makeBarChart(items, opts){
-  const { width=300, height=190, unit='', decimals=0, benchmark=null, outlierFlags=null } = opts;
-  const pad = {t:16, r:10, b:26, l:38};
+  const { width=300, height=190, unit='', decimals=0, benchmark=null, outlierFlags=null,
+    xLabel='CATEGORY', yLabel=(unit||'VALUE').toUpperCase() } = opts;
+  const pad = {t:16, r:10, b:48, l:56};
   const plotW = width-pad.l-pad.r, plotH = height-pad.t-pad.b;
   const max = Math.max(...items.map(i=>i.value), benchmark?.value||0, 1) * 1.25;
   const maxBarW = 64;
@@ -1007,12 +1057,12 @@ function makeBarChart(items, opts){
 
     const vlab = svgEl('text',{x:bx+bw/2,y:by-6,'text-anchor':'middle',class:'bar-label'});
     vlab.textContent = fmt(val,decimals); svg.appendChild(vlab);
-    const lbl = svgEl('text',{x:bx+bw/2,y:height-12,'text-anchor':'middle',class:'cat-label'});
+    const lbl = svgEl('text',{x:bx+bw/2,y:pad.t+plotH+16,'text-anchor':'middle',class:'cat-label'});
     lbl.textContent = it.label; svg.appendChild(lbl);
 
     if (outlierFlags && outlierFlags[i]){
       const warn = svgEl('text',{x:bx+bw/2,y:by-18,'text-anchor':'middle','font-size':11,fill:'var(--warn)'});
-      warn.textContent = '⚠'; warn.style.cursor='pointer';
+      warn.textContent = '!'; warn.style.cursor='pointer';
       warn.addEventListener('mousemove',(e)=>showTip(e.clientX,e.clientY,`<b>Unusual term</b>Far from this source's other terms — check for a data-entry slip or a closure.`));
       warn.addEventListener('mouseleave',hideTip);
       svg.appendChild(warn);
@@ -1023,12 +1073,18 @@ function makeBarChart(items, opts){
       const tick = svgEl('line',{x1:bx-3,x2:bx+bw+3,y1:ty,y2:ty,stroke:'var(--ink-2)','stroke-width':2,'stroke-dasharray':'3,2'});
       svg.appendChild(tick);
       const tickHit = svgEl('rect',{x:bx-3,y:ty-4,width:bw+6,height:8,fill:'transparent',style:'cursor:pointer'});
-      tickHit.addEventListener('mousemove',(e)=>showTip(e.clientX,e.clientY,`<b>Measured avg — 5 schools</b>${fmt(benchmark.value,decimals)} ${unit}`));
+      tickHit.addEventListener('mousemove',(e)=>showTip(e.clientX,e.clientY,`<b>Measured avg — ${BENCHMARK?.count||5} schools</b>${fmt(benchmark.value,decimals)} ${unit}`));
       tickHit.addEventListener('mouseleave',hideTip);
       svg.appendChild(tickHit);
     }
   });
   svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l+plotW,y1:pad.t+plotH,y2:pad.t+plotH,class:'baseline-l'}));
+  svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l,y1:pad.t,y2:pad.t+plotH,class:'baseline-l'}));
+  const xTitle=svgEl('text',{x:pad.l+plotW/2,y:height-3,'text-anchor':'middle',class:'axis-title'});
+  xTitle.textContent=xLabel.toUpperCase(); svg.appendChild(xTitle);
+  const yMid=pad.t+plotH/2;
+  const yTitle=svgEl('text',{x:12,y:yMid,'text-anchor':'middle',class:'axis-title',transform:`rotate(-90 12 ${yMid})`});
+  yTitle.textContent=yLabel.toUpperCase(); svg.appendChild(yTitle);
   return svg;
 }
 
@@ -1036,8 +1092,8 @@ function makeBarChart(items, opts){
    dot-strip benchmark (kg LPG / student vs 5 measured schools)
    ============================================================ */
 function makeDotStrip(schoolValues, userValue, opts){
-  const { width=260, height=64, unit='kg' } = opts;
-  const pad = {l:14,r:14};
+  const { width=260, height=82, unit='kg', xLabel='LPG CONSUMPTION (KG / STUDENT / YEAR)', yLabel='BENCHMARK' } = opts;
+  const pad = {l:34,r:14};
   const plotW = width-pad.l-pad.r;
   const vals = schoolValues.map(s=>s.value);
   const min = Math.min(...vals), max = Math.max(...vals);
@@ -1071,6 +1127,11 @@ function makeDotStrip(schoolValues, userValue, opts){
   youLab.textContent = 'You: '+userValue.toFixed(1);
   svg.appendChild(youLab);
 
+  const xTitle=svgEl('text',{x:pad.l+plotW/2,y:height-3,'text-anchor':'middle',class:'axis-title'});
+  xTitle.textContent=xLabel.toUpperCase(); svg.appendChild(xTitle);
+  const yTitle=svgEl('text',{x:10,y:trackY,'text-anchor':'middle',class:'axis-title',transform:`rotate(-90 10 ${trackY})`});
+  yTitle.textContent=yLabel.toUpperCase(); svg.appendChild(yTitle);
+
   return svg;
 }
 
@@ -1078,7 +1139,7 @@ function makeDotStrip(schoolValues, userValue, opts){
    focused source trend
    ============================================================ */
 function makeSourceTrend(key, values, unit, baselineValues=values){
-  const width=820, height=245, pad={t:22,r:24,b:38,l:54};
+  const width=820, height=260, pad={t:22,r:24,b:52,l:68};
   const plotW=width-pad.l-pad.r, plotH=height-pad.t-pad.b;
   const maxVal=Math.max(...values,...baselineValues,1)*1.18;
   const avg=values.reduce((a,v)=>a+v,0)/Math.max(values.length,1);
@@ -1135,13 +1196,36 @@ function makeSourceTrend(key, values, unit, baselineValues=values){
     const halo=svgEl('circle',{cx:p.x,cy:p.y,r:selected ? 11 : 8,fill:'var(--surface)',stroke:color,'stroke-opacity':selected ? .32 : .16,'stroke-width':selected ? 6 : 5});
     svg.appendChild(halo);
     svg.appendChild(svgEl('circle',{cx:p.x,cy:p.y,r:selected?6:4.5,fill:color,stroke:'var(--surface)','stroke-width':2}));
-    const label=svgEl('text',{x:p.x,y:height-13,'text-anchor':'middle',class:'cat-label'});
+    const label=svgEl('text',{x:p.x,y:pad.t+plotH+18,'text-anchor':'middle',class:'cat-label'});
     label.textContent=`Term ${i+1}${selected?' •':''}`; if(selected) label.setAttribute('fill',color); svg.appendChild(label);
     const hit=svgEl('circle',{cx:p.x,cy:p.y,r:15,fill:'transparent',style:'cursor:pointer'});
     hit.addEventListener('mousemove',e=>showTip(e.clientX,e.clientY,`<b>${TYPES[key].name} · Term ${i+1}</b>${fmt(p.value,p.value<20?1:0)} ${unit}`));
     hit.addEventListener('mouseleave',hideTip); svg.appendChild(hit);
   });
+  svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l+plotW,y1:pad.t+plotH,y2:pad.t+plotH,class:'baseline-l'}));
+  svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l,y1:pad.t,y2:pad.t+plotH,class:'baseline-l'}));
+  const xTitle=svgEl('text',{x:pad.l+plotW/2,y:height-5,'text-anchor':'middle',class:'axis-title'});
+  xTitle.textContent='SCHOOL TERM'; svg.appendChild(xTitle);
+  const yMid=pad.t+plotH/2;
+  const yTitle=svgEl('text',{x:14,y:yMid,'text-anchor':'middle',class:'axis-title',transform:`rotate(-90 14 ${yMid})`});
+  yTitle.textContent=`CONSUMPTION (${unit.toUpperCase()})`; svg.appendChild(yTitle);
   return svg;
+}
+
+function observedSiteItems(key){
+  const color=resolveColor(TYPES[key].color);
+  if(key==='lpg'){
+    const cohort=DATASET?.cohort||{};
+    return Object.entries(cohort).map(([label,s],index)=>({
+      key, label:`Site ${index+1}`, value:Number(s.avgAnnualKg)||0, color,
+    }));
+  }
+  const observations=DATASET?.benchmarks?.[key]?.observations;
+  if(!Array.isArray(observations)) return [];
+  const valueField=key==='firewood' ? 'annualConsumptionKg' : 'annualConsumptionKwh';
+  return observations.map((site,index)=>({
+    key, label:`Site ${index+1}`, value:Number(site[valueField])||0, color,
+  }));
 }
 
 function renderSourceFocus(all){
@@ -1154,7 +1238,7 @@ function renderSourceFocus(all){
   const focusColor=resolveColor(t.color);
   host.style.setProperty('--focus-color',focusColor);
   host.style.setProperty('--focus-wash',`${t.color.replace(')', '-wash)')}`);
-  const status=r.enabled?'Included in total':'Reference only';
+  const status=r.enabled?'Included in total':'Benchmark result · not in total';
   const stats=[
     ['Projected consumption',fmt(r.consumptionYear,1),`${t.unit}/yr`],
     ['Projected annual cost',abbreviateKes(r.totalCostYear).replace('KES ',''),'KES'],
@@ -1164,7 +1248,6 @@ function renderSourceFocus(all){
   host.innerHTML=`
     <div class="source-focus-head">
       <div class="source-focus-title">
-        <div class="source-focus-icon">${t.icon}</div>
         <div><h3>${t.name} performance</h3><p>Consumption intensity for the current ${fmt(state.students)}-student scenario</p></div>
       </div>
       <span class="source-status">${status}</span>
@@ -1189,7 +1272,31 @@ function renderSourceFocus(all){
     const projectedPeak=termProjection[peak.i];
     insight.innerHTML=`At the current enrollment, <b>Term ${peak.i+1}</b> has the highest projected demand at ${fmt(projectedPeak,1)} ${t.unit}. Enrollment applies a <b>${demandFactor.toFixed(2)}× demand factor</b> to the 1,500-student baseline${state.scaleStudents?'':' (scaling is currently off)'}.`;
   }
+  const benchmark=DATASET?.benchmarks?.[r.key];
+  if(benchmark){
+    let benchmarkText='';
+    if(r.key==='lpg'){
+      benchmarkText=`${benchmark.count} sites; median ${fmt(BENCHMARK?.kgPerStudent?.median,1)} kg/student/year and median setup cost ${abbreviateKes(benchmark.installationCostKes.median)}.`;
+    }else if(r.key==='firewood'){
+      benchmarkText=`${benchmark.count} sites; median ${fmt(benchmark.annualConsumptionKg.median)} kg/year and median observed price KES ${fmt(benchmark.pricePerKgKes.median,2)}/kg.`;
+    }else{
+      const annualMedian=benchmark.annualConsumptionKwh?.median ?? r.consumptionYear;
+      const tariffMedian=benchmark.tariffPerKwhKes?.median ?? state.inputs.solar.price;
+      const setupMedian=benchmark.installationCostKes?.median ?? r.setupCost;
+      benchmarkText=`${benchmark.count} sites; median ${fmt(annualMedian,1)} kWh/year, KES ${fmt(tariffMedian,2)}/kWh and median setup cost ${abbreviateKes(setupMedian)}.`;
+    }
+    insight.innerHTML+=` <b>Updated workbook benchmark:</b> ${benchmarkText}`;
+  }
   host.appendChild(insight);
+
+  const observedItems=observedSiteItems(r.key);
+  if(observedItems.length){
+    const observed=document.createElement('div');
+    observed.className='source-chart-wrap observed-benchmark';
+    observed.innerHTML=`<div class="source-chart-caption"><strong>Observed annual ${t.name.toLowerCase()} consumption</strong></div>`;
+    observed.appendChild(makeBarChart(observedItems,{width:820,height:230,unit:t.unit+'/year',decimals:1,xLabel:'Observed site',yLabel:`Annual consumption (${t.unit})`}));
+    host.appendChild(observed);
+  }
 }
 
 function renderScenarioContext(){
@@ -1246,12 +1353,23 @@ function renderCombinedComparison(all){
     all.forEach(r=>{
       const t=TYPES[r.key], value=r[metric.key];
       const row=document.createElement('div'); row.className='compare-row'+(r.enabled?'':' muted');
+      row.setAttribute('role','button');
+      row.setAttribute('tabindex','0');
+      row.setAttribute('aria-label',`View ${t.name} results`);
       row.style.setProperty('--row-color',t.color);
-      row.style.setProperty('--bar-width',`${(value/max)*100}%`);
+      row.style.setProperty('--bar-width',`${value>0?Math.max((value/max)*100,2.5):0}%`);
       row.innerHTML=`<div class="compare-row-head"><span class="source-name"><span class="dot"></span>${t.name}</span><span class="amount">${fmt(value,metric.decimals)}</span></div><div class="compare-track"><div class="compare-fill"></div></div>`;
+      const viewSource=()=>selectSource(r.key);
+      row.addEventListener('click',viewSource);
+      row.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){ event.preventDefault(); viewSource(); }
+      });
       rows.appendChild(row);
     });
-    card.appendChild(rows); host.appendChild(card);
+    card.appendChild(rows);
+    const axis=document.createElement('div'); axis.className='compare-axis';
+    axis.innerHTML=`<span>0</span><b>${metric.title} (${metric.unit}/year)</b><span>${fmt(max,metric.decimals)}</span>`;
+    card.appendChild(axis); host.appendChild(card);
   });
 }
 
@@ -1285,6 +1403,24 @@ function monthlyPayment(principal){
   if(principal<=0) return 0;
   const n=Math.max(state.loanYears*12,1), r=state.loanRate/12;
   return r>0 ? principal*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1) : principal/n;
+}
+
+function bankLoanPayment(principal,annualRate,months=60){
+  if(principal<=0) return {monthly:0,total:0,interest:0};
+  const r=annualRate/12;
+  const monthly=r>0 ? principal*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1) : principal/months;
+  const total=monthly*months;
+  return {monthly,total,interest:total-principal};
+}
+
+function renderBankFinance(){
+  const amount=Math.max(Number(state.bankLoanAmount)||0,0);
+  const ranked=BANK_FINANCE_RATES.map(bank=>({...bank,...bankLoanPayment(amount,bank.rate)}))
+    .sort((a,b)=>a.total-b.total);
+  const best=ranked[0];
+  const highest=ranked[ranked.length-1];
+  $('bankLoanRows').innerHTML=ranked.map((bank,index)=>`<tr title="${bank.basis}"><td><span class="bank-rank">${index+1}</span></td><td class="${index===0?'bank-best':''}">${bank.name}${index===0?' · lowest':''}</td><td>${(bank.rate*100).toFixed(2)}%</td><td>KES ${fmt(bank.monthly)}</td><td>KES ${fmt(bank.total)}</td><td>KES ${fmt(bank.interest)}</td></tr>`).join('');
+  $('bankLoanSummary').innerHTML=`<div class="mini-kpi"><div class="mk">Loan principal</div><div class="mv">${abbreviateKes(amount)}</div></div><div class="mini-kpi"><div class="mk">Lowest modeled total</div><div class="mv">${abbreviateKes(best.total)}<span class="mu">${best.name}</span></div></div><div class="mini-kpi"><div class="mk">5-year saving vs highest</div><div class="mv">${abbreviateKes(highest.total-best.total)}</div></div>`;
 }
 
 function estimateIrr(investment, annualSavings, years){
@@ -1330,11 +1466,16 @@ function scoreOptions(results,lifecycles){
 function evidenceScore(key){
   if(key==='lpg'){
     const completeness=BENCHMARK?.avgCompleteness||75;
-    return {score:Math.min(88,Math.round(52+completeness*.4)),label:'Measured — 5 schools'};
+    const count=DATASET?.benchmarks?.lpg?.count||5;
+    return {score:Math.min(88,Math.round(52+completeness*.4)),label:`Measured — ${count} schools`};
   }
-  if(key==='firewood') return {score:38,label:'Limited — 2 invoice sources'};
-  const configured=state.inputs.solar.price>0||state.inputs.solar.setup>0||state.inputs.solar.terms.some(v=>v>0);
-  return {score:configured?25:10,label:configured?'User-entered only':'Not yet configured'};
+  const count=DATASET?.benchmarks?.[key]?.count||0;
+  if(key==='firewood') return count
+    ? {score:46,label:`Limited — ${count} observed sites`}
+    : {score:20,label:'No workbook observations'};
+  return count
+    ? {score:48,label:`Limited — ${count} observed sites`}
+    : {score:10,label:'Not yet configured'};
 }
 
 function transitionNpv(base,target,baseLife,targetLife,overrides={}){
@@ -1399,7 +1540,7 @@ function renderDecisionSuite(all){
   const targetScore=winner?.key===baseline.key?(alternatives[0]||winner):winner;
   const target=targetScore?all.find(r=>r.key===targetScore.key):recommended;
 
-  $('recommendationPanel').innerHTML=winner?`<div><div class="rec-eyebrow">Decision recommendation</div><div class="rec-title">${TYPES[winner.key].icon} ${TYPES[winner.key].name} ranks highest</div><p class="rec-copy">Weighted across lifecycle cost (${state.weights.cost}%), carbon (${state.weights.carbon}%), upfront capital (${state.weights.capital}%) and operational reliability (${state.weights.reliability}%). This is decision support—not a substitute for a site engineering survey.</p></div><div class="rec-score"><strong>${winner.score.toFixed(0)}</strong><span>decision score / 100</span></div>`:`<div><div class="rec-eyebrow">Decision recommendation</div><div class="rec-title">Configure at least one priced source</div><p class="rec-copy">A recommendation needs consumption plus either a tariff or capital cost.</p></div>`;
+  $('recommendationPanel').innerHTML=winner?`<div><div class="rec-eyebrow">Decision recommendation</div><div class="rec-title">${TYPES[winner.key].name} ranks highest</div><p class="rec-copy">Weighted across lifecycle cost (${state.weights.cost}%), carbon (${state.weights.carbon}%), upfront capital (${state.weights.capital}%) and operational reliability (${state.weights.reliability}%). This is decision support—not a substitute for a site engineering survey.</p></div><div class="rec-score"><strong>${winner.score.toFixed(0)}</strong><span>decision score / 100</span></div>`:`<div><div class="rec-eyebrow">Decision recommendation</div><div class="rec-title">Configure at least one priced source</div><p class="rec-copy">A recommendation needs consumption plus either a tariff or capital cost.</p></div>`;
 
   const annualMeals=Math.max(state.students*state.meals*state.schoolDays,1);
   const requiredPots=Math.ceil(state.students/Math.max(state.servingsPot*state.batchesMeal,1));
@@ -1479,12 +1620,12 @@ function renderKpis(all){
     card.style.setProperty('--card-accent', r.enabled ? t.color : 'var(--muted-fill)');
     const refTag = !r.enabled ? '<span class="refnote">reference</span>' : '';
     if (!r.hasInput){
-      card.innerHTML = `<div class="th"><span class="name"><span class="ic">${t.icon}</span>${t.name}</span>${refTag}</div><p class="empty-hint">Enter this source's consumption per term to see figures.</p>`;
+      card.innerHTML = `<div class="th"><span class="name">${t.name}</span>${refTag}</div><p class="empty-hint">Enter this source's consumption per term to see figures.</p>`;
       row.appendChild(card);
       return;
     }
     card.innerHTML = `
-      <div class="th"><span class="name"><span class="ic">${t.icon}</span>${t.name}</span>${refTag}</div>
+      <div class="th"><span class="name">${t.name}</span>${refTag}</div>
       <div class="stat-grid">
         <div class="stat"><div class="k">Consumption / yr</div><div class="v">${fmt(r.consumptionYear)}<span class="u">${t.unit}</span></div></div>
         <div class="stat"><div class="k">Total cost / yr</div><div class="v">${fmt(r.totalCostYear)}<span class="u">KES</span></div></div>
@@ -1496,13 +1637,13 @@ function renderKpis(all){
     barWrap.className = 'sub-block';
     barWrap.innerHTML = `<div class="cap">Consumption by term (${t.unit})</div>`;
     const items = state.inputs[r.key].terms.map((v,i)=>({ key:r.key, label:'T'+(i+1), value:v, color: r.enabled ? t.color : resolveColor('var(--muted-fill)') }));
-    barWrap.appendChild(makeBarChart(items, { width:260, height:140, unit:t.unit, outlierFlags:r.outliers }));
+    barWrap.appendChild(makeBarChart(items, { width:260, height:170, unit:t.unit, outlierFlags:r.outliers, xLabel:'School term', yLabel:`Consumption (${t.unit})` }));
     card.appendChild(barWrap);
 
     if (r.key === 'lpg' && BENCHMARK){
       const wrap = document.createElement('div');
       wrap.className = 'sub-block';
-      wrap.innerHTML = `<div class="cap">kg LPG / student / yr · 5 measured schools</div>`;
+      wrap.innerHTML = `<div class="cap">kg LPG / student / yr · ${BENCHMARK.count} measured schools</div>`;
       wrap.appendChild(makeDotStrip(BENCHMARK.kgPerStudent.values, r.consumptionYear/Math.max(state.students,1), {unit:'kg'}));
       card.appendChild(wrap);
     }
@@ -1521,7 +1662,7 @@ function renderCompareChart(elId, all, valueKey, unit, decimals, benchmarkKey){
     color: r.enabled ? resolveColor(TYPES[r.key].color) : resolveColor('var(--muted-fill)'),
   }));
   const benchVal = benchmarkKey && BENCHMARK ? BENCHMARK[benchmarkKey].avg : null;
-  el.appendChild(makeBarChart(chartItems, { width:300, height:180, unit, decimals, benchmark: benchVal!=null ? {key:'lpg', value:benchVal} : null }));
+  el.appendChild(makeBarChart(chartItems, { width:300, height:195, unit, decimals, xLabel:'Energy source', yLabel:unit, benchmark: benchVal!=null ? {key:'lpg', value:benchVal} : null }));
 }
 
 /* ============================================================
@@ -1548,7 +1689,10 @@ function stackedBarHtml(segments){
     legend.innerHTML += `<span class="li"><span class="sw" style="background:${s.color}"></span>${s.label} · KES ${fmt(s.value)}</span>`;
   });
   const wrap = document.createElement('div');
-  wrap.appendChild(bar); wrap.appendChild(legend);
+  const axis=document.createElement('div');
+  axis.className='stack-axis';
+  axis.innerHTML='<span>0%</span><b>COST SHARE (%)</b><span>100%</span>';
+  wrap.appendChild(bar); wrap.appendChild(axis); wrap.appendChild(legend);
   return wrap;
 }
 function renderComposition(all){
@@ -1568,9 +1712,9 @@ function renderComposition(all){
     const card = document.createElement('div');
     card.className = 'comp-card';
     if (r.maintYear <= 0){
-      card.innerHTML = `<div class="th"><span>${t.icon} ${t.name} — fuel vs maintenance</span></div><p class="one-liner">100% fuel — no maintenance cost entered for ${t.name}.</p>`;
+      card.innerHTML = `<div class="th"><span>${t.name} — fuel vs maintenance</span></div><p class="one-liner">100% fuel — no maintenance cost entered for ${t.name}.</p>`;
     } else {
-      card.innerHTML = `<div class="th"><span>${t.icon} ${t.name} — fuel vs maintenance</span><span class="tot">KES ${fmt(r.totalCostYear)}</span></div>`;
+      card.innerHTML = `<div class="th"><span>${t.name} — fuel vs maintenance</span><span class="tot">KES ${fmt(r.totalCostYear)}</span></div>`;
       card.appendChild(stackedBarHtml([
         { label:'Fuel', value:r.fuelCostYear, color:resolveColor(t.color) },
         { label:'Maintenance', value:r.maintYear, color:resolveColor('var(--muted-fill)') },
@@ -1613,7 +1757,7 @@ function renderPayback(all){
     }
   }
 
-  const width=760, height=260, pad={t:20,r:16,b:34,l:56};
+  const width=760, height=280, pad={t:20,r:16,b:52,l:76};
   const plotW=width-pad.l-pad.r, plotH=height-pad.t-pad.b;
   const maxVal = Math.max(...series.flatMap(s=>s.values), 1) * 1.1;
   const x = yr => pad.l + (yr/horizon)*plotW;
@@ -1627,7 +1771,7 @@ function renderPayback(all){
     lab.textContent = abbreviateKes(maxVal*f).replace('KES ',''); svg.appendChild(lab);
   });
   years.forEach(yr=>{
-    const lab = svgEl('text',{x:x(yr),y:height-10,'text-anchor':'middle',class:'axis-muted'});
+    const lab = svgEl('text',{x:x(yr),y:pad.t+plotH+17,'text-anchor':'middle',class:'axis-muted'});
     lab.textContent = 'Y'+yr; svg.appendChild(lab);
   });
 
@@ -1649,18 +1793,24 @@ function renderPayback(all){
     const cx = x(c.year);
     svg.appendChild(svgEl('line',{x1:cx,x2:cx,y1:pad.t,y2:pad.t+plotH,stroke:'var(--ink-2)','stroke-width':1.5,'stroke-dasharray':'3,2'}));
     const lab = svgEl('text',{x:cx,y:pad.t-6,'text-anchor':'middle','font-size':10,'font-weight':700,fill:'var(--ink)'});
-    lab.textContent = `⚡ Year ${c.year.toFixed(1)}`;
+    lab.textContent = `Break-even: Year ${c.year.toFixed(1)}`;
     svg.appendChild(lab);
   });
 
   svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l+plotW,y1:pad.t+plotH,y2:pad.t+plotH,class:'baseline-l'}));
+  svg.appendChild(svgEl('line',{x1:pad.l,x2:pad.l,y1:pad.t,y2:pad.t+plotH,class:'baseline-l'}));
+  const xTitle=svgEl('text',{x:pad.l+plotW/2,y:height-5,'text-anchor':'middle',class:'axis-title'});
+  xTitle.textContent='TIME (YEARS)'; svg.appendChild(xTitle);
+  const yMid=pad.t+plotH/2;
+  const yTitle=svgEl('text',{x:14,y:yMid,'text-anchor':'middle',class:'axis-title',transform:`rotate(-90 14 ${yMid})`});
+  yTitle.textContent='CUMULATIVE COST (KES)'; svg.appendChild(yTitle);
   el.appendChild(svg);
 
   const legend = document.createElement('div');
   legend.className = 'legend-row';
   series.forEach(s=>{ legend.innerHTML += `<span class="li"><span class="sw" style="background:${s.color}"></span>${s.label}</span>`; });
   if (crossings.length){
-    crossings.forEach(c=>{ legend.innerHTML += `<span class="li">⚡ ${c.a.label} / ${c.b.label} break even ~Year ${c.year.toFixed(1)}</span>`; });
+    crossings.forEach(c=>{ legend.innerHTML += `<span class="li">${c.a.label} / ${c.b.label} break even ~Year ${c.year.toFixed(1)}</span>`; });
   } else {
     legend.innerHTML += `<span class="li">No break-even within ${horizon} years at current inputs.</span>`;
   }
@@ -1678,6 +1828,7 @@ function renderAll(){
   renderSourceFocus(all);
   renderCombinedComparison(all);
   renderDecisionSuite(all);
+  renderBankFinance();
   renderComposition(all);
   renderPayback(all);
   pulseLiveStatus();
@@ -1709,9 +1860,7 @@ function updateBadges(key){
       $(key+'-termSel').value = i;
       $(key+'-termAmt').value = state.inputs[key].terms[i];
       updateBadges(key);
-      state.focus = key;
-      updateSourceTabs();
-      renderAll();
+      selectSource(key);
     }
     b.addEventListener('click', selectTerm);
     b.addEventListener('keydown', event=>{
@@ -1725,13 +1874,11 @@ function wireType(key){
   const chip = document.querySelector(`.chip[data-type="${key}"]`);
   const form = $('form-'+key);
   function toggleSource(){
-    state.focus = key;
     state.active[key] = !state.active[key];
     chip.setAttribute('data-active', state.active[key]);
     chip.setAttribute('aria-checked', state.active[key]);
     form.classList.toggle('open', state.active[key]);
-    updateSourceTabs();
-    renderAll();
+    selectSource(key);
   }
   chip.addEventListener('click', toggleSource);
   chip.addEventListener('keydown', (event)=>{
@@ -1792,6 +1939,16 @@ function wireGlobal(){
   $('inPots').addEventListener('input', (e)=>{ state.pots = Number(e.target.value)||0; renderAll(); });
   $('inDays').addEventListener('input', (e)=>{ state.schoolDays = Number(e.target.value)||190; renderAll(); });
   $('scaleStudents').addEventListener('change',(e)=>{ state.scaleStudents=e.target.checked; renderAll(); });
+  $('bankLoanAmount').addEventListener('input',(e)=>{
+    state.bankLoanAmount=Math.max(Number(e.target.value)||0,0);
+    renderBankFinance();
+  });
+  document.querySelectorAll('[data-loan-source]').forEach(button=>button.addEventListener('click',()=>{
+    const source=button.dataset.loanSource;
+    state.bankLoanAmount=Math.max(Number(state.inputs[source]?.setup)||0,0);
+    $('bankLoanAmount').value=state.bankLoanAmount;
+    renderBankFinance();
+  }));
   ['modelMode','usefulMeal','servingsPot','batchesMeal','analysisYears','discountRate','loanRate','loanYears','eff-lpg','eff-firewood','eff-solar','life-lpg','life-firewood','life-solar','weight-cost','weight-carbon','weight-capital','weight-reliability'].forEach(id=>{
     const input=$(id);
     input.addEventListener(id==='modelMode'?'change':'input',()=>{ syncDecisionInputs(); renderAll(); });
@@ -1808,12 +1965,18 @@ function wireGlobal(){
       b.classList.add('active'); state.horizon = Number(b.dataset.v); renderAll();
     });
   });
-  document.querySelectorAll('#sourceTabs button').forEach(b=>{
-    b.addEventListener('click',()=>{
-      state.focus=b.dataset.source;
-      updateSourceTabs();
-      renderAll();
-    });
+  const sourceTabs=$('sourceTabs');
+  const activateSourceTab=event=>{
+    const button=event.target.closest('button[data-source]');
+    if(!button||!sourceTabs.contains(button)) return;
+    event.preventDefault();
+    selectSource(button.dataset.source);
+  };
+  // Capture pointer selection so every part of the Solar/Electric tab is
+  // responsive, including browsers that suppress the subsequent click.
+  sourceTabs.addEventListener('pointerdown',activateSourceTab,true);
+  sourceTabs.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' ') activateSourceTab(event);
   });
   $('viewResults').addEventListener('click',()=>{
     syncAllInputs();
@@ -1846,6 +2009,7 @@ function syncAllInputs(){
   state.pots=Math.max(Number($('inPots').value)||0,0);
   state.schoolDays=Math.max(Number($('inDays').value)||190,1);
   state.scaleStudents=$('scaleStudents').checked;
+  state.bankLoanAmount=Math.max(Number($('bankLoanAmount').value)||0,0);
   syncDecisionInputs();
   const activeMeal=document.querySelector('#segMeals button.active');
   if(activeMeal) state.meals=Number(activeMeal.dataset.v)||1;
@@ -1890,14 +2054,25 @@ function buildDecisionReport(){
     const life=snap.lifecycles[r.key],confidence=evidenceScore(r.key);
     lines.push(`| ${TYPES[r.key].name} | ${fmt(r.consumptionYear,1)} ${TYPES[r.key].unit} | KES ${fmt(r.totalCostYear)} | ${fmt(r.energyYear)} kWh | ${fmt(r.co2Year)} kg CO₂ | KES ${life.lcoc.toFixed(2)}/meal | ${confidence.score}% |`);
   });
+  const bankRows=BANK_FINANCE_RATES.map(bank=>({...bank,...bankLoanPayment(state.bankLoanAmount,bank.rate)})).sort((a,b)=>a.total-b.total);
+  lines.push('',
+    '## Five-year Kenyan bank financing comparison',
+    `Loan amount: KES ${fmt(state.bankLoanAmount)}`,
+    '',
+    '| Rank | Bank | Annual rate | Monthly payment | Total paid | Total interest |',
+    '|---:|---|---:|---:|---:|---:|'
+  );
+  bankRows.forEach((bank,index)=>lines.push(`| ${index+1} | ${bank.name} | ${(bank.rate*100).toFixed(2)}% | KES ${fmt(bank.monthly)} | KES ${fmt(bank.total)} | KES ${fmt(bank.interest)} |`));
   lines.push('',
     '## Model assumptions and limitations',
     `- Useful cooking energy: ${state.usefulMeal} kWh per meal.`,
     `- Stove efficiencies: LPG ${(state.efficiency.lpg*100).toFixed(0)}%, Firewood ${(state.efficiency.firewood*100).toFixed(0)}%, Solar/Electric ${(state.efficiency.solar*100).toFixed(0)}%.`,
-    '- LPG evidence is based on five anonymized schools with three years of records and varying monthly completeness.',
-    '- Firewood evidence is limited to two invoice sources.',
-    '- Solar/electric inputs are provisional until verified site data is supplied.',
+    `- LPG evidence is based on ${DATASET?.benchmarks?.lpg?.count||5} anonymized schools from ${DATASET?.metadata?.startYear||2023}–${DATASET?.metadata?.endYear||2025}, with varying monthly completeness.`,
+    `- Firewood evidence is limited to ${DATASET?.benchmarks?.firewood?.count||0} observed sites; population is incomplete for some records.`,
+    `- Solar/electric evidence is limited to ${DATASET?.benchmarks?.solar?.count||0} observed sites and should be validated in a site survey.`,
     '- Reliability scores, uncertainty ranges and engineering defaults are editable planning assumptions.',
+    '- Bank loan estimates assume 60 equal monthly reducing-balance payments and exclude fees, insurance, taxes and future rate changes.',
+    '- KCB and Equity rates are user-specified. Other bank rates are indicative June 2026 averages reported from CBK data; actual offers are borrower- and product-specific.',
     '- A site engineering survey, supplier quotations and financing approval are required before investment.'
   );
   return lines.join('\n');
@@ -1919,11 +2094,61 @@ function updateSourceTabs(){
   });
 }
 
+function selectSource(key){
+  if(!ORDER.includes(key)) return;
+  state.focus=key;
+  updateSourceTabs();
+  renderAll();
+  $('sourceFocus').dataset.source=key;
+}
+
+function applyDataset(data){
+  DATASET=data;
+  const constants=data.constants||{};
+  if(constants.lpg){
+    TYPES.lpg.lhv=constants.lpg.lhvKwhPerKg;
+    TYPES.lpg.ef=constants.lpg.efKgCo2PerKg;
+  }
+  if(constants.firewood){
+    TYPES.firewood.lhv=constants.firewood.lhvKwhPerKg;
+    TYPES.firewood.ef=constants.firewood.efKgCo2PerKg;
+  }
+  if(constants.solar){
+    TYPES.solar.lhv=constants.solar.lhvKwhPerKwh;
+    TYPES.solar.ef=constants.solar.efKgCo2PerKwh;
+  }
+
+  ORDER.forEach(key=>{
+    const defaults=data.benchmarks?.[key]?.defaults;
+    if(!defaults) return;
+    if(Array.isArray(defaults.terms)) state.inputs[key].terms=[...defaults.terms];
+    if(Number.isFinite(defaults.price)) state.inputs[key].price=defaults.price;
+    if(Number.isFinite(defaults.setup)) state.inputs[key].setup=defaults.setup;
+    const price=$(key+'-price'),setup=$(key+'-setup');
+    if(price) price.value=state.inputs[key].price;
+    if(setup) setup.value=state.inputs[key].setup;
+  });
+
+  const meta=data.metadata||{};
+  const lpgCount=data.benchmarks?.lpg?.count||Object.keys(data.cohort||{}).length;
+  const firewoodCount=data.benchmarks?.firewood?.count||0;
+  const solarCount=data.benchmarks?.solar?.count||0;
+  const yearCount=Array.isArray(meta.years)?meta.years.length:0;
+  $('datasetSummary').textContent=`Grounded in ${yearCount} years of LPG data · ${lpgCount} LPG, ${firewoodCount} firewood & ${solarCount} solar sites`;
+  $('lpgSourceNote').innerHTML=`<b>Measured LPG benchmark</b> — ${lpgCount} schools with records from ${meta.startYear}–${meta.endYear}; dots show each school individually. Installation-cost defaults use the observed median.`;
+  $('firewoodSourceNote').innerHTML=`<b>Firewood</b> — 4.0 kWh/kg and 1.75 kg CO₂/kg planning constants. Consumption is normalized to the ${fmt(meta.baselineStudents||BASE_STUDENTS)}-student baseline from the one observation with enrollment; price uses the median of ${firewoodCount} observed sites.`;
+  $('solarSourceNote').innerHTML=`<b>Solar/Electric</b> — 0 kg CO₂/kWh assumes solar generation. Consumption is normalized to the ${fmt(meta.baselineStudents||BASE_STUDENTS)}-student baseline; tariff and installation defaults use ${solarCount} observed sites.`;
+  $('datasetFooter').textContent=`Source: updated institutional cooking-energy dataset (${meta.startYear}–${meta.endYear}) · ${lpgCount} LPG, ${firewoodCount} firewood and ${solarCount} solar observations · identities anonymized`;
+}
+
 async function computeBenchmark(){
   try{
-    const res = await fetch('data.json');
+    const res = await fetch('data.json',{cache:'no-store'});
+    if(!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
-    const cohort = data.cohort;
+    applyDataset(data);
+    const cohort = data.cohort||{};
+    if(!Object.keys(cohort).length) throw new Error('LPG cohort is empty');
     const pop = Object.values(cohort).reduce((a,s)=>a+s.population,0);
     const wavg = (key) => Object.values(cohort).reduce((a,s)=>a+s[key]*s.population,0)/pop;
     const metric = (key) => {
@@ -1932,6 +2157,7 @@ async function computeBenchmark(){
       return { values, min:Math.min(...nums), max:Math.max(...nums), median:median(nums), avg:wavg(key) };
     };
     BENCHMARK = {
+      count: Object.keys(cohort).length,
       kgPerStudent: metric('avgKgPerStudent'),
       costPerStudent: metric('avgCostPerStudent'),
       energyPerStudent: metric('energyPerStudent'),
@@ -1941,6 +2167,10 @@ async function computeBenchmark(){
   } catch(err){
     console.warn('Benchmark unavailable (data.json not reachable):', err.message);
     BENCHMARK = null;
+    $('datasetSummary').textContent='Using built-in planning defaults · project dataset unavailable';
+    $('firewoodSourceNote').innerHTML='<b>Firewood</b> — using built-in planning defaults because the project dataset could not be loaded.';
+    $('solarSourceNote').innerHTML='<b>Solar/Electric</b> — using built-in planning defaults because the project dataset could not be loaded.';
+    $('lpgSourceNote').innerHTML='<b>Measured benchmark</b> — unavailable; serve the project over HTTP so data.json can be loaded.';
   }
 }
 

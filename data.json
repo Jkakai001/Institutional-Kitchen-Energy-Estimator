@@ -1,4 +1,15 @@
 {
+  "metadata": {
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "startYear": 2023,
+    "endYear": 2025,
+    "termsPerYear": 3,
+    "baselineStudents": 1500
+  },
   "months": [
     "Jan-23",
     "Feb-23",
@@ -79,9 +90,9 @@
         2854
       ],
       "totals": {
-        "2023": 33395,
-        "2024": 28674,
-        "2025": 30512
+        "2023": 33395.0,
+        "2024": 28674.0,
+        "2025": 30512.0
       },
       "kgPerStudent": {
         "2023": 18.05,
@@ -100,6 +111,7 @@
       "co2PerStudent": 50.04,
       "totalCo2Tonnes": 92.58,
       "totalCostAnnual": 5554854.0,
+      "installationCostKes": 2500000.0,
       "completeness": 100.0
     },
     "School B": {
@@ -143,9 +155,9 @@
         null
       ],
       "totals": {
-        "2023": 6745,
-        "2024": 6565,
-        "2025": 7003
+        "2023": 6745.0,
+        "2024": 6565.0,
+        "2025": 7003.0
       },
       "kgPerStudent": {
         "2023": 9.64,
@@ -164,6 +176,7 @@
       "co2PerStudent": 29.01,
       "totalCo2Tonnes": 20.31,
       "totalCostAnnual": 1218780.0,
+      "installationCostKes": 1760000.0,
       "completeness": 72.2
     },
     "School E": {
@@ -207,9 +220,9 @@
         null
       ],
       "totals": {
-        "2023": 20008,
-        "2024": 17508,
-        "2025": 20005
+        "2023": 20008.0,
+        "2024": 17508.0,
+        "2025": 20005.0
       },
       "kgPerStudent": {
         "2023": 13.34,
@@ -228,6 +241,7 @@
       "co2PerStudent": 38.34,
       "totalCo2Tonnes": 57.52,
       "totalCostAnnual": 3451266.0,
+      "installationCostKes": 1350000.0,
       "completeness": 75.0
     },
     "School C": {
@@ -271,9 +285,9 @@
         1850
       ],
       "totals": {
-        "2023": 10106,
-        "2024": 12159,
-        "2025": 9317
+        "2023": 10106.0,
+        "2024": 12159.0,
+        "2025": 9317.0
       },
       "kgPerStudent": {
         "2023": 17.55,
@@ -292,6 +306,7 @@
       "co2PerStudent": 54.84,
       "totalCo2Tonnes": 31.58,
       "totalCostAnnual": 1894914.0,
+      "installationCostKes": 800000.0,
       "completeness": 52.8
     },
     "School D": {
@@ -335,9 +350,9 @@
         null
       ],
       "totals": {
-        "2023": 7814,
-        "2024": 7065,
-        "2025": 7664
+        "2023": 7814.0,
+        "2024": 7065.0,
+        "2025": 7664.0
       },
       "kgPerStudent": {
         "2023": 3.83,
@@ -356,154 +371,334 @@
       "co2PerStudent": 11.04,
       "totalCo2Tonnes": 22.54,
       "totalCostAnnual": 1352574.0,
+      "installationCostKes": 3100000.0,
       "completeness": 63.9
     }
   },
   "portfolio": [
     {
       "label": "School A",
-      "totalKg3yr": 92581,
+      "totalKg3yr": 92581.0,
       "core": true
     },
     {
       "label": "Site 01",
-      "totalKg3yr": 66789,
+      "totalKg3yr": 66789.0,
       "core": false
     },
     {
       "label": "School E",
-      "totalKg3yr": 57521,
+      "totalKg3yr": 57521.0,
       "core": true
     },
     {
       "label": "Site 02",
-      "totalKg3yr": 40014,
+      "totalKg3yr": 40014.0,
       "core": false
     },
     {
       "label": "Site 03",
-      "totalKg3yr": 33978,
+      "totalKg3yr": 33978.0,
       "core": false
     },
     {
       "label": "School C",
-      "totalKg3yr": 31582,
+      "totalKg3yr": 31582.0,
       "core": true
     },
     {
       "label": "Site 04",
-      "totalKg3yr": 23339,
+      "totalKg3yr": 23339.0,
       "core": false
     },
     {
       "label": "School D",
-      "totalKg3yr": 22543,
+      "totalKg3yr": 22543.0,
       "core": true
     },
     {
       "label": "Site 05",
-      "totalKg3yr": 22158,
+      "totalKg3yr": 22158.0,
       "core": false
     },
     {
       "label": "Site 06",
-      "totalKg3yr": 21953,
+      "totalKg3yr": 21953.0,
       "core": false
     },
     {
       "label": "Site 07",
-      "totalKg3yr": 20704,
+      "totalKg3yr": 20704.0,
       "core": false
     },
     {
       "label": "School B",
-      "totalKg3yr": 20313,
+      "totalKg3yr": 20313.0,
       "core": true
     },
     {
       "label": "Site 08",
-      "totalKg3yr": 20017,
+      "totalKg3yr": 20017.0,
       "core": false
     },
     {
       "label": "Site 09",
-      "totalKg3yr": 18846,
+      "totalKg3yr": 18846.0,
       "core": false
     },
     {
       "label": "Site 10",
-      "totalKg3yr": 17446,
+      "totalKg3yr": 17446.0,
       "core": false
     },
     {
       "label": "Site 11",
-      "totalKg3yr": 13613,
+      "totalKg3yr": 13613.0,
       "core": false
     },
     {
       "label": "Site 12",
-      "totalKg3yr": 12843,
+      "totalKg3yr": 12843.0,
       "core": false
     },
     {
       "label": "Site 13",
-      "totalKg3yr": 11682,
+      "totalKg3yr": 11682.0,
       "core": false
     },
     {
       "label": "Site 14",
-      "totalKg3yr": 10868,
+      "totalKg3yr": 10868.0,
       "core": false
     },
     {
       "label": "Site 15",
-      "totalKg3yr": 9526,
+      "totalKg3yr": 9526.0,
       "core": false
     },
     {
       "label": "Site 16",
-      "totalKg3yr": 8962,
+      "totalKg3yr": 8962.0,
       "core": false
     },
     {
       "label": "Site 17",
-      "totalKg3yr": 8881,
+      "totalKg3yr": 8881.0,
       "core": false
     },
     {
       "label": "Site 18",
-      "totalKg3yr": 8386,
+      "totalKg3yr": 8386.0,
       "core": false
     },
     {
       "label": "Site 19",
-      "totalKg3yr": 7944,
+      "totalKg3yr": 7944.0,
       "core": false
     },
     {
       "label": "Site 20",
-      "totalKg3yr": 5646,
+      "totalKg3yr": 5646.0,
       "core": false
     },
     {
       "label": "Site 21",
-      "totalKg3yr": 5236,
+      "totalKg3yr": 5236.0,
       "core": false
     },
     {
       "label": "Site 22",
-      "totalKg3yr": 4185,
+      "totalKg3yr": 4185.0,
       "core": false
     },
     {
       "label": "Site 23",
-      "totalKg3yr": 2968,
+      "totalKg3yr": 2968.0,
       "core": false
     }
   ],
+  "benchmarks": {
+    "lpg": {
+      "count": 5,
+      "installationCostKes": {
+        "min": 800000.0,
+        "median": 1760000.0,
+        "max": 3100000.0,
+        "avg": 1902000.0
+      },
+      "defaults": {
+        "terms": [
+          5612.4,
+          5612.4,
+          5612.4,
+          0
+        ],
+        "price": 180,
+        "setup": 1760000.0
+      }
+    },
+    "firewood": {
+      "count": 3,
+      "observations": [
+        {
+          "label": "Firewood Site 1",
+          "population": 400,
+          "annualConsumptionKg": 21000.0,
+          "annualCostKes": 525000.0,
+          "pricePerKgKes": 25.0,
+          "cookingPoints": 4,
+          "annualConsumptionKgPerStudent": 52.5
+        },
+        {
+          "label": "Firewood Site 2",
+          "population": null,
+          "annualConsumptionKg": 24000.0,
+          "annualCostKes": 480000.0,
+          "pricePerKgKes": 20.0,
+          "cookingPoints": 5
+        },
+        {
+          "label": "Firewood Site 3",
+          "population": null,
+          "annualConsumptionKg": 300000.0,
+          "annualCostKes": 1000000.0,
+          "pricePerKgKes": 3.33,
+          "cookingPoints": 6
+        }
+      ],
+      "annualConsumptionKg": {
+        "min": 21000.0,
+        "median": 24000.0,
+        "max": 300000.0,
+        "avg": 115000.0
+      },
+      "annualCostKes": {
+        "min": 480000.0,
+        "median": 525000.0,
+        "max": 1000000.0,
+        "avg": 668333.0
+      },
+      "pricePerKgKes": {
+        "min": 3.33,
+        "median": 20.0,
+        "max": 25.0,
+        "avg": 16.11
+      },
+      "annualConsumptionKgPerStudent": {
+        "min": 52.5,
+        "median": 52.5,
+        "max": 52.5,
+        "avg": 52.5
+      },
+      "cookingPoints": {
+        "min": 4.0,
+        "median": 5.0,
+        "max": 6.0,
+        "avg": 5.0
+      },
+      "defaults": {
+        "terms": [
+          26250.0,
+          26250.0,
+          26250.0,
+          0
+        ],
+        "price": 20.0,
+        "setup": 0
+      }
+    },
+    "solar": {
+      "count": 3,
+      "observations": [
+        {
+          "label": "Solar Site 1",
+          "population": 801,
+          "dailyConsumptionKwh": 1.71,
+          "monthlyConsumptionKwh": 52.03,
+          "kwhPerStudentMonth": 0.065,
+          "annualConsumptionKwh": 624.4,
+          "annualCostKes": 18732,
+          "installationCostKes": 2200000,
+          "annualConsumptionKwhPerStudent": 0.78
+        },
+        {
+          "label": "Solar Site 2",
+          "population": 600,
+          "dailyConsumptionKwh": 0.71,
+          "monthlyConsumptionKwh": 21.61,
+          "kwhPerStudentMonth": 0.036,
+          "annualConsumptionKwh": 259.4,
+          "annualCostKes": 7780,
+          "installationCostKes": 1650000,
+          "annualConsumptionKwhPerStudent": 0.432
+        },
+        {
+          "label": "Solar Site 3",
+          "population": 500,
+          "dailyConsumptionKwh": 0.65,
+          "monthlyConsumptionKwh": 19.69,
+          "kwhPerStudentMonth": 0.039,
+          "annualConsumptionKwh": 236.3,
+          "annualCostKes": 7088,
+          "installationCostKes": 1450000,
+          "annualConsumptionKwhPerStudent": 0.473
+        }
+      ],
+      "annualConsumptionKwh": {
+        "min": 236.3,
+        "median": 259.4,
+        "max": 624.4,
+        "avg": 373.4
+      },
+      "annualCostKes": {
+        "min": 7088.0,
+        "median": 7780.0,
+        "max": 18732.0,
+        "avg": 11200.0
+      },
+      "installationCostKes": {
+        "min": 1450000.0,
+        "median": 1650000.0,
+        "max": 2200000.0,
+        "avg": 1766667.0
+      },
+      "tariffPerKwhKes": {
+        "min": 29.99,
+        "median": 30.0,
+        "max": 30.0,
+        "avg": 30.0
+      },
+      "annualConsumptionKwhPerStudent": {
+        "min": 0.432,
+        "median": 0.473,
+        "max": 0.78,
+        "avg": 0.562
+      },
+      "defaults": {
+        "terms": [
+          236.5,
+          236.5,
+          236.5,
+          0
+        ],
+        "price": 30.0,
+        "setup": 1650000.0
+      }
+    }
+  },
   "constants": {
-    "pricePerKg": 180,
-    "lhvKwhPerKg": 12.8,
-    "efKgCo2PerKg": 3.0
+    "lpg": {
+      "pricePerKg": 180,
+      "lhvKwhPerKg": 12.8,
+      "efKgCo2PerKg": 3.0
+    },
+    "firewood": {
+      "lhvKwhPerKg": 4.0,
+      "efKgCo2PerKg": 1.75
+    },
+    "solar": {
+      "lhvKwhPerKwh": 1.0,
+      "efKgCo2PerKwh": 0
+    }
   }
 }
