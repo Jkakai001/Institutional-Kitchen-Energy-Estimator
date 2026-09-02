@@ -49,7 +49,7 @@
 
 <p>This applied research report evaluates LPG, firewood, and solar/electric cooking systems for a 1,500-student institution serving three meals per day over 190 school days. The assessment combines anonymized institutional observations, engineering assumptions, lifecycle financial analysis, emissions accounting, sensitivity analysis, multi-criteria decision analysis, and Monte Carlo simulation.</p>
 
-<p>Under the dashboard's default empirical-scaling assumptions, solar/electric ranks first with a decision score of <strong>76.8/100</strong>, compared with firewood at 50.8 and LPG at 28.1. The default solar/electric case has an annual operating cost of KES 21,285, a levelized cost of cooking of KES 0.34 per meal, a positive NPV of KES 7.90 million relative to firewood, and a simple payback period of 1.1 years. It also produces zero direct operating emissions where the electricity is supplied entirely by solar generation.</p>
+<p>Under the dashboard's default empirical-scaling assumptions, solar/electric ranks first with a decision score of <strong>76.9/100</strong>, compared with firewood at 50.1 and LPG at 28.1. The default solar/electric case has an annual operating cost of KES 21,285, a levelized cost of cooking of KES 0.34 per meal, a positive NPV of KES 8.22 million relative to firewood, and a simple payback period of 1.1 years. It also produces zero direct operating emissions where the electricity is supplied entirely by solar generation.</p>
 
 <div class="warning"><strong>Critical qualification:</strong> the solar/electric benchmark scales to only 709.5 kWh per year, whereas the bottom-up model estimates 213,750 kWh per year of useful cooking demand. At 80% efficiency, a fully electric kitchen would require approximately 267,188 kWh per year—about 377 times the empirical default. The solar observations therefore appear to cover only a partial load or a different service boundary. The default ranking is promising but is not yet sufficient for full-scale procurement.</div>
 
@@ -126,7 +126,7 @@
   <tr><td>Direct emissions factor</td><td class="number">3.00 kg CO2/kg</td><td class="number">1.75 kg CO2/kg</td><td class="number">0 kg CO2/kWh*</td></tr>
   <tr><td>Assumed efficiency</td><td class="number">55%</td><td class="number">20%</td><td class="number">80%</td></tr>
   <tr><td>Unit price</td><td class="number">KES 180/kg</td><td class="number">KES 20/kg</td><td class="number">KES 30/kWh</td></tr>
-  <tr><td>Default setup cost</td><td class="number">KES 1.76m</td><td class="number">KES 0</td><td class="number">KES 1.65m</td></tr>
+  <tr><td>Default setup cost</td><td class="number">KES 1.76m</td><td class="number">KES 0.20m</td><td class="number">KES 1.65m</td></tr>
   <tr><td>Asset life</td><td class="number">10 years</td><td class="number">5 years</td><td class="number">15 years</td></tr>
 </table>
 
@@ -222,12 +222,12 @@
   <tr><td>Cost per student/year</td><td class="number">KES 2,020</td><td class="number">KES 1,050</td><td class="number">KES 14</td></tr>
   <tr><td>Input energy</td><td class="number">215.52 MWh</td><td class="number">315.00 MWh</td><td class="number">0.71 MWh</td></tr>
   <tr><td>Direct emissions</td><td class="number">50.51 tCO2/year</td><td class="number">137.81 tCO2/year</td><td class="number">0 tCO2/year*</td></tr>
-  <tr><td>10-year present-value cost</td><td class="number">KES 20.38m</td><td class="number">KES 9.68m</td><td class="number">KES 1.78m</td></tr>
-  <tr><td>Levelized cost of cooking</td><td class="number">KES 3.88/meal</td><td class="number">KES 1.84/meal</td><td class="number">KES 0.34/meal</td></tr>
-  <tr><td>NPV versus firewood</td><td class="number">–KES 10.70m</td><td class="number">KES 0</td><td class="number">+KES 7.90m</td></tr>
+  <tr><td>10-year present-value cost</td><td class="number">KES 20.38m</td><td class="number">KES 10.00m</td><td class="number">KES 1.78m</td></tr>
+  <tr><td>Levelized cost of cooking</td><td class="number">KES 3.88/meal</td><td class="number">KES 1.90/meal</td><td class="number">KES 0.34/meal</td></tr>
+  <tr><td>NPV versus firewood</td><td class="number">–KES 10.38m</td><td class="number">KES 0</td><td class="number">+KES 8.22m</td></tr>
   <tr><td>Simple payback</td><td class="number">None</td><td class="number">Baseline</td><td class="number">1.1 years</td></tr>
   <tr><td>Estimated IRR</td><td class="number">None</td><td class="number">Baseline</td><td class="number">94%</td></tr>
-  <tr><td>Five-year loan payment</td><td class="number">KES 39,150/month</td><td class="number">KES 0</td><td class="number">KES 36,703/month</td></tr>
+  <tr><td>Five-year loan payment</td><td class="number">KES 39,150/month</td><td class="number">KES 4,449/month</td><td class="number">KES 36,703/month</td></tr>
 </table>
 
 <table class="results-table">
@@ -241,8 +241,8 @@
 
 <table>
   <tr><th>Rank</th><th>Technology</th><th>Decision score</th><th>Interpretation</th></tr>
-  <tr><td class="number">1</td><td>Solar/electric</td><td class="number"><strong>76.8/100</strong></td><td>Best default cost and carbon result; evidence and sizing require validation</td></tr>
-  <tr><td class="number">2</td><td>Firewood</td><td class="number"><strong>50.8/100</strong></td><td>Low assumed capital, but highest direct emissions and low reliability</td></tr>
+  <tr><td class="number">1</td><td>Solar/electric</td><td class="number"><strong>76.9/100</strong></td><td>Best default cost and carbon result; evidence and sizing require validation</td></tr>
+  <tr><td class="number">2</td><td>Firewood</td><td class="number"><strong>50.1/100</strong></td><td>Low assumed capital, but highest direct emissions and low reliability</td></tr>
   <tr><td class="number">3</td><td>LPG</td><td class="number"><strong>28.1/100</strong></td><td>Strong reliability and evidence, but highest default lifecycle cost</td></tr>
 </table>
 
@@ -250,20 +250,20 @@
 
 <table>
   <tr><th>Variable</th><th>Low-assumption NPV</th><th>High-assumption NPV</th></tr>
-  <tr><td>Institutional demand (–20% / +20%)</td><td class="number">KES 5.99m</td><td class="number">KES 9.81m</td></tr>
-  <tr><td>Firewood price (–20% / +20%)</td><td class="number">KES 5.96m</td><td class="number">KES 9.83m</td></tr>
-  <tr><td>Discount rate (8% / 12%)</td><td class="number">KES 8.78m</td><td class="number">KES 7.13m</td></tr>
-  <tr><td>Solar setup cost (–20% / +20%)</td><td class="number">KES 8.23m</td><td class="number">KES 7.57m</td></tr>
-  <tr><td>Solar/electric tariff (–20% / +20%)</td><td class="number">KES 7.92m</td><td class="number">KES 7.87m</td></tr>
+  <tr><td>Institutional demand (–20% / +20%)</td><td class="number">KES 6.31m</td><td class="number">KES 10.13m</td></tr>
+  <tr><td>Firewood price (–20% / +20%)</td><td class="number">KES 6.29m</td><td class="number">KES 10.16m</td></tr>
+  <tr><td>Discount rate (8% / 12%)</td><td class="number">KES 9.11m</td><td class="number">KES 7.44m</td></tr>
+  <tr><td>Solar setup cost (–20% / +20%)</td><td class="number">KES 8.55m</td><td class="number">KES 7.89m</td></tr>
+  <tr><td>Solar/electric tariff (–20% / +20%)</td><td class="number">KES 8.25m</td><td class="number">KES 8.19m</td></tr>
 </table>
 
 <table class="results-table">
   <tr><th>Monte Carlo indicator</th><th>Result</th><th>Meaning</th></tr>
   <tr><td>Number of simulations</td><td class="number">600</td><td>Reproducible planning simulations</td></tr>
   <tr><td>Probability of positive NPV</td><td class="number"><strong>100%</strong></td><td>Every modeled transition result was positive within the stated ranges</td></tr>
-  <tr><td>P10 downside NPV</td><td class="number">KES 5.78m</td><td>Lower planning outcome</td></tr>
-  <tr><td>Median NPV</td><td class="number"><strong>KES 7.84m</strong></td><td>Central modeled outcome</td></tr>
-  <tr><td>P90 upside NPV</td><td class="number">KES 10.24m</td><td>Upper planning outcome</td></tr>
+  <tr><td>P10 downside NPV</td><td class="number">KES 6.11m</td><td>Lower planning outcome</td></tr>
+  <tr><td>Median NPV</td><td class="number"><strong>KES 8.16m</strong></td><td>Central modeled outcome</td></tr>
+  <tr><td>P90 upside NPV</td><td class="number">KES 10.56m</td><td>Upper planning outcome</td></tr>
 </table>
 
 <div class="finding"><strong>Interpretation:</strong> The modeled transition remains financially positive within the dashboard's stated price, demand, and setup-cost ranges. The simulations do not test the much larger uncertainty concerning whether the solar/electric observations cover full cooking service.</div>
@@ -304,7 +304,7 @@
   <tr><td>Required annual consumption</td><td class="number">30,362 kg</td><td class="number">267,188 kg</td><td class="number">267,188 kWh</td></tr>
   <tr><td>Annual operating cost</td><td class="number">KES 5.47m</td><td class="number">KES 5.34m</td><td class="number">KES 8.02m</td></tr>
   <tr><td>Direct emissions</td><td class="number">91.09 tCO2</td><td class="number">467.58 tCO2</td><td class="number">0 tCO2*</td></tr>
-  <tr><td>Indicative LCOC</td><td class="number">KES 6.73/meal</td><td class="number">KES 6.25/meal</td><td class="number">KES 9.69/meal</td></tr>
+  <tr><td>Indicative LCOC</td><td class="number">KES 6.73/meal</td><td class="number">KES 6.31/meal</td><td class="number">KES 9.69/meal</td></tr>
 </table>
 
 <p>This stress test reverses the default cost ranking: solar/electric becomes the highest-cost option at KES 30 per kWh. It is not a final engineering design, because actual menus, equipment duty cycles, solar yield, storage, load diversity, and thermal losses have not been measured. It nevertheless shows that demand definition and service equivalence are the dominant uncertainties.</p>

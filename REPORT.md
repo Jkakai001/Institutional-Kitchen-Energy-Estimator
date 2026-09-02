@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-The dashboard ranks **solar/electric first with a decision score of 76.8/100**, ahead of firewood (50.8) and LPG (28.1). Under the dashboard's default empirical-scaling assumptions, solar/electric has the lowest annual cost, lowest levelized cost of cooking (LCOC), zero direct operating emissions, a 1.1-year simple payback against firewood, and a positive transition NPV in all 600 modeled risk simulations.
+The dashboard ranks **solar/electric first with a decision score of 76.9/100**, ahead of firewood (50.1) and LPG (28.1). Under the dashboard's default empirical-scaling assumptions, solar/electric has the lowest annual cost, lowest levelized cost of cooking (LCOC), zero direct operating emissions, a 1.1-year simple payback against firewood, and a positive transition NPV in all 600 modeled risk simulations.
 
 This result is **provisional and not yet suitable for an investment decision**. The observed solar/electric benchmark scales to only **709.5 kWh/year**, while the dashboard's bottom-up service model estimates **213,750 kWh/year of useful cooking energy**. At the assumed 80% electric cooking efficiency, approximately **267,188 kWh/year of electricity** would be required for full meal service—about **377 times** the empirical default. The solar observations therefore appear to represent a limited load, partial cooking service, or a different measurement boundary rather than a full substitute for the modeled institutional kitchen.
 
@@ -33,7 +33,7 @@ The default scenario assumes four pots, 250 servings per pot, one batch per meal
 | Assumed efficiency | 55% | 20% | 80% |
 | Asset life | 10 years | 5 years | 15 years |
 | Unit price | KES 180/kg | KES 20/kg | KES 30/kWh |
-| Default setup cost | KES 1.76m | KES 0 | KES 1.65m |
+| Default setup cost | KES 1.76m | KES 0.20m | KES 1.65m |
 
 \*Zero emissions applies only where electricity is supplied by solar generation; it does not apply automatically to grid electricity or backup generation.
 
@@ -55,12 +55,12 @@ Six pots are required to serve 1,500 students in one meal cycle at 250 servings 
 | Cost per meal | KES 3.54 | KES 1.84 | KES 0.02 |
 | Input energy | 215.52 MWh | 315.00 MWh | 0.71 MWh |
 | Direct operating emissions | 50.51 tCO2/year | 137.81 tCO2/year | 0 tCO2/year* |
-| 10-year present-value cost | KES 20.38m | KES 9.68m | KES 1.78m |
-| LCOC | KES 3.88/meal | KES 1.84/meal | KES 0.34/meal |
-| NPV versus firewood | **–KES 10.70m** | KES 0 | **+KES 7.90m** |
+| 10-year present-value cost | KES 20.38m | KES 10.00m | KES 1.78m |
+| LCOC | KES 3.88/meal | KES 1.90/meal | KES 0.34/meal |
+| NPV versus firewood | **–KES 10.38m** | KES 0 | **+KES 8.22m** |
 | Simple payback versus firewood | None | Baseline | **1.1 years** |
 | Estimated IRR versus firewood | None | Baseline | **94%** |
-| Five-year loan payment | KES 39,150/month | KES 0 | KES 36,703/month |
+| Five-year loan payment | KES 39,150/month | KES 4,449/month | KES 36,703/month |
 
 \*Subject to the electricity-source qualification above.
 
@@ -70,11 +70,11 @@ Under these inputs, solar/electric reduces annual operating cost by approximatel
 
 | Rank | Technology | Decision score | Interpretation |
 |---:|---|---:|---|
-| 1 | Solar/electric | **76.8/100** | Best modeled cost and carbon result; capital and evidence limitations remain |
-| 2 | Firewood | **50.8/100** | Low modeled capital and moderate cost, but worst carbon and low reliability |
+| 1 | Solar/electric | **76.9/100** | Best modeled cost and carbon result; capital and evidence limitations remain |
+| 2 | Firewood | **50.1/100** | Low modeled capital and moderate cost, but worst carbon and low reliability |
 | 3 | LPG | **28.1/100** | Strongest reliability assumption and evidence base, but highest default lifecycle cost |
 
-Solar/electric receives full normalized scores for cost and carbon, but only 6.25/100 on relative upfront capital because its setup cost is close to the highest observed option. Firewood benefits from the assumed zero setup cost, while LPG benefits from the highest provisional reliability score (82/100).
+Solar/electric receives full normalized scores for cost and carbon, but only 7.05/100 on relative upfront capital because its setup cost is close to the highest observed option. Firewood benefits from the lowest setup cost at KES 200,000, while LPG benefits from the highest provisional reliability score (82/100).
 
 ## 5. Financial sensitivity and risk
 
@@ -82,18 +82,18 @@ For a firewood-to-solar/electric transition, the default NPV remains positive ac
 
 | Sensitivity variable | Low-assumption NPV | High-assumption NPV |
 |---|---:|---:|
-| Institutional demand (–20% / +20%) | KES 5.99m | KES 9.81m |
-| Firewood price (–20% / +20%) | KES 5.96m | KES 9.83m |
-| Discount rate (8% / 12%) | KES 8.78m | KES 7.13m |
-| Solar setup cost (–20% / +20%) | KES 8.23m | KES 7.57m |
-| Solar/electric tariff (–20% / +20%) | KES 7.92m | KES 7.87m |
+| Institutional demand (–20% / +20%) | KES 6.31m | KES 10.13m |
+| Firewood price (–20% / +20%) | KES 6.29m | KES 10.16m |
+| Discount rate (8% / 12%) | KES 9.11m | KES 7.44m |
+| Solar setup cost (–20% / +20%) | KES 8.55m | KES 7.89m |
+| Solar/electric tariff (–20% / +20%) | KES 8.25m | KES 8.19m |
 
 The 600-run deterministic Monte Carlo analysis reports:
 
 - Probability of positive NPV: **100%**
-- Median NPV: **KES 7.84m**
-- P10 downside: **KES 5.78m**
-- P90 upside: **KES 10.24m**
+- Median NPV: **KES 8.16m**
+- P10 downside: **KES 6.11m**
+- P90 upside: **KES 10.56m**
 
 These risk results vary fuel prices, demand, and setup cost around the empirical default. They do **not** test the much larger uncertainty over whether 709.5 kWh/year represents full cooking demand. Consequently, the 100% positive-NPV result should not be interpreted as a 100% probability that a full solar/electric kitchen investment will be financially successful.
 
@@ -142,7 +142,7 @@ If all technologies are instead sized to deliver the full modeled useful demand,
 | Required annual consumption | 30,362 kg | 267,188 kg | 267,188 kWh |
 | Annual operating cost | KES 5.47m | KES 5.34m | KES 8.02m |
 | Direct emissions | 91.09 tCO2 | 467.58 tCO2 | 0 tCO2* |
-| Indicative LCOC | KES 6.73/meal | KES 6.25/meal | KES 9.69/meal |
+| Indicative LCOC | KES 6.73/meal | KES 6.31/meal | KES 9.69/meal |
 
 This alternative reverses the default cost conclusion: solar/electric becomes the highest-cost option at the assumed KES 30/kWh tariff. It is a stress test, not a final design, because actual menus, cooking processes, equipment ratings, solar yield, storage, load diversity, and thermal losses are not yet modeled. Nevertheless, it demonstrates that **demand definition and service equivalence are the dominant unresolved issues**.
 

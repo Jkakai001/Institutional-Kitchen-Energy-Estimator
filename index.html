@@ -710,7 +710,7 @@
             <div class="field"><span class="fl">Per year (computed)<span class="derived" id="firewood-year">—</span></span></div>
             <div class="field"><span class="fl">Price / kg (KES)</span><input type="number" id="firewood-price" min="0" step="0.5" value="20"></div>
             <div class="field"><span class="fl">Maintenance / term (KES)</span><input type="number" id="firewood-maint" min="0" step="500" value="0"></div>
-            <div class="field"><span class="fl">Setup cost (KES, one-time)</span><input type="number" id="firewood-setup" min="0" step="1000" value="0" placeholder="stove, kitchen…"></div>
+            <div class="field"><span class="fl">Setup cost (KES, one-time)</span><input type="number" id="firewood-setup" min="0" step="1000" value="200000" placeholder="stove, kitchen…"></div>
           </div>
 
           <div class="chip" data-type="solar" data-active="false" role="switch" aria-checked="false" tabindex="0">
@@ -884,6 +884,7 @@
               <div class="bank-loan-actions" aria-label="Use a technology setup cost">
                 <button type="button" data-loan-source="solar">Use solar setup cost</button>
                 <button type="button" data-loan-source="lpg">Use LPG setup cost</button>
+                <button type="button" data-loan-source="firewood">Use firewood setup cost</button>
               </div>
             </div>
             <div class="bank-summary" id="bankLoanSummary"></div>
@@ -999,7 +1000,7 @@ const state = {
   selTerm: { lpg:0, firewood:0, solar:0 },
   inputs: {
     lpg:      { terms:[3000,2800,3200,0], price:180, maint:0, setup:0 },
-    firewood: { terms:[7000,6500,7200,0], price:20,  maint:0, setup:0 },
+    firewood: { terms:[7000,6500,7200,0], price:20,  maint:0, setup:200000 },
     solar:    { terms:[0,0,0,0],          price:0,   maint:0, setup:0 },
   },
 };

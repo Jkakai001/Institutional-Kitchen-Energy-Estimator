@@ -20,6 +20,7 @@ LHV_KWH_PER_KG = 12.8
 EF_KG_CO2_PER_KG = 3.0
 TERMS_PER_YEAR = 3
 BASELINE_STUDENTS = 1500
+FIREWOOD_SETUP_COST_KES = 200_000
 
 NAME_MAP = {
     "Alliance Boys High School": "School A",
@@ -205,7 +206,7 @@ def build_firewood(wb):
         "defaults": {
             "terms": [rounded(normalized_annual / TERMS_PER_YEAR, 1)] * TERMS_PER_YEAR + [0],
             "price": rounded(median(prices), 2),
-            "setup": 0,
+            "setup": FIREWOOD_SETUP_COST_KES,
         },
     }
 
