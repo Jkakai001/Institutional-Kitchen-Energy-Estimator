@@ -369,9 +369,16 @@
   .hero::after{ width:170px; height:170px; right:35px; top:-100px; border:1px solid rgba(255,255,255,.10); }
   .hero .k{ color:rgba(255,255,255,.72); letter-spacing:.075em; }
   .hero .v{ font-size:46px; line-height:1.08; margin-top:8px; letter-spacing:-.045em; }
+  .hero-cost-layout{ position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr); gap:28px; align-items:end; }
+  .hero-capital-summary{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .hero-money-card{ padding:15px 16px; border:1px solid rgba(255,255,255,.16); border-radius:14px; background:rgba(255,255,255,.09); backdrop-filter:blur(3px); }
+  .hero-money-card .label{ color:rgba(255,255,255,.68); font-size:8.5px; font-weight:850; letter-spacing:.075em; text-transform:uppercase; }
+  .hero-money-card .amount{ margin-top:5px; color:#fff; font-size:23px; line-height:1.1; font-weight:850; letter-spacing:-.025em; font-variant-numeric:tabular-nums; }
+  .hero-money-card .note{ margin-top:4px; color:rgba(255,255,255,.62); font-size:9.5px; }
   .hero .subline{ color:rgba(255,255,255,.72); gap:10px 22px; margin-top:13px; }
   .hero .subline b{ color:#fff; }
   .hero .breakdown{ border-color:rgba(255,255,255,.15); margin-top:20px; padding-top:16px; }
+  .hero .breakdown{ position:relative; z-index:1; }
   .hero .bd-item{ padding:6px 9px 6px 7px; border-radius:999px; color:rgba(255,255,255,.88); background:rgba(255,255,255,.09); }
   .hero .bd-item .sw{ width:9px; height:9px; box-shadow:0 0 0 2px rgba(255,255,255,.15); }
   .hero .empty-hint{ color:rgba(255,255,255,.72); }
@@ -556,6 +563,7 @@
     .comparison-grid{ grid-template-columns:1fr; }
     .decision-grid{ grid-template-columns:1fr; }
     .decision-card.wide{ grid-column:auto; }
+    .hero-cost-layout{ grid-template-columns:1fr; }
   }
   @media (max-width:980px){
     .shell{ padding:20px 20px 55px; }
@@ -576,6 +584,7 @@
     .results-meta{ align-items:flex-start; }
     .hero{ padding:24px 21px; }
     .hero .v{ font-size:38px; }
+    .hero-capital-summary{ grid-template-columns:1fr 1fr; }
     .kpi-row{ grid-template-columns:1fr; }
     .type-card:last-child{ grid-column:auto; }
     .chart-panel{ padding:18px 14px; }
@@ -595,6 +604,7 @@
     .report-buttons{ width:100%; }
     .report-buttons button{ flex:1; }
   }
+  @media (max-width:460px){ .hero-capital-summary{ grid-template-columns:1fr; } }
 
   @media print{
     body{ background:#fff; }
@@ -808,9 +818,25 @@
       </div>
 
       <div class="panel hero">
-        <div class="k">Total annual cooking energy cost <span style="font-weight:500;">(enabled sources)</span></div>
-        <div class="v" id="heroTotal">KES 0</div>
-        <div class="subline" id="heroSubline"></div>
+        <div class="hero-cost-layout">
+          <div>
+            <div class="k">Annual operating cooking cost <span style="font-weight:500;">(enabled sources)</span></div>
+            <div class="v" id="heroTotal">KES 0</div>
+            <div class="subline" id="heroSubline"></div>
+          </div>
+          <div class="hero-capital-summary">
+            <div class="hero-money-card">
+              <div class="label">Upfront equipment &amp; setup</div>
+              <div class="amount" id="heroSetupCost">KES 0</div>
+              <div class="note">One-time capital requirement</div>
+            </div>
+            <div class="hero-money-card">
+              <div class="label">First-year cash requirement</div>
+              <div class="amount" id="heroFirstYearCost">KES 0</div>
+              <div class="note">Setup plus first-year operations</div>
+            </div>
+          </div>
+        </div>
         <div class="breakdown" id="heroBreakdown"></div>
       </div>
 
@@ -933,6 +959,12 @@ function abbreviateKes(n){
   if (abs >= 1e6) return 'KES ' + (n/1e6).toFixed(abs>=1e7?0:1) + 'M';
   if (abs >= 1e3) return 'KES ' + (n/1e3).toFixed(abs>=1e4?0:1) + 'K';
   return 'KES ' + fmt(n);
+}
+function preciseKes(n){
+  const abs=Math.abs(n);
+  if(abs>=1e6) return 'KES '+(n/1e6).toFixed(2)+'M';
+  if(abs>=1e3) return 'KES '+(n/1e3).toFixed(1)+'K';
+  return 'KES '+fmt(n);
 }
 
 const tooltip = $('tooltip');
@@ -1581,14 +1613,21 @@ function renderDecisionSuite(all){
 function renderHero(all){
   const enabled = all.filter(r=>r.enabled);
   const total = enabled.reduce((a,r)=>a+r.totalCostYear,0);
+  const setupTotal = enabled.reduce((a,r)=>a+r.setupCost,0);
+  const firstYearTotal = total+setupTotal;
   const heroEl = $('heroTotal');
   heroEl.textContent = abbreviateKes(total);
-  heroEl.title = 'KES ' + fmt(total) + ' exact';
+  heroEl.title = 'Annual operating cost: KES ' + fmt(total) + ' exact';
+  const setupEl=$('heroSetupCost'),firstYearEl=$('heroFirstYearCost');
+  setupEl.textContent=preciseKes(setupTotal);
+  setupEl.title='One-time equipment and setup cost: KES '+fmt(setupTotal)+' exact';
+  firstYearEl.textContent=preciseKes(firstYearTotal);
+  firstYearEl.title='Equipment, setup and first-year operations: KES '+fmt(firstYearTotal)+' exact';
 
   const students = Math.max(state.students,1);
   const perMeal = total / (students * state.meals * state.schoolDays);
   const subline = $('heroSubline');
-  let html = `<span>KES <b>${fmt(total/students)}</b> / student / yr</span><span>KES <b>${perMeal.toFixed(2)}</b> / meal served</span>`;
+  let html = `<span>Operating cost: KES <b>${fmt(total/students)}</b> / student / yr</span><span>Operating cost: KES <b>${perMeal.toFixed(2)}</b> / meal served</span>`;
   const lpgResult = all.find(r=>r.key==='lpg');
   if (lpgResult && lpgResult.enabled && BENCHMARK){
     const med = BENCHMARK.costPerStudent.median;
@@ -1603,7 +1642,7 @@ function renderHero(all){
   if (!enabled.length){ bd.innerHTML = '<p class="empty-hint">No sources enabled yet — toggle one on the left.</p>'; return; }
   enabled.forEach(r=>{
     const t = TYPES[r.key];
-    bd.innerHTML += `<div class="bd-item"><span class="sw" style="background:${t.color}"></span>${t.name} · KES ${fmt(r.totalCostYear)}</div>`;
+    bd.innerHTML += `<div class="bd-item"><span class="sw" style="background:${t.color}"></span>${t.name} · operating KES ${fmt(r.totalCostYear)} · setup KES ${fmt(r.setupCost)}</div>`;
   });
 }
 
@@ -1631,6 +1670,8 @@ function renderKpis(all){
         <div class="stat"><div class="k">Total cost / yr</div><div class="v">${fmt(r.totalCostYear)}<span class="u">KES</span></div></div>
         <div class="stat"><div class="k">Cost / student</div><div class="v">${fmt(r.costPerStudent)}<span class="u">KES/yr</span></div></div>
         <div class="stat"><div class="k">CO₂ emissions</div><div class="v">${fmt(r.co2Year/1000,1)}<span class="u">t/yr</span></div></div>
+        <div class="stat"><div class="k">Equipment &amp; setup</div><div class="v">${fmt(r.setupCost)}<span class="u">KES once</span></div></div>
+        <div class="stat"><div class="k">First-year cash</div><div class="v">${fmt(r.setupCost+r.totalCostYear)}<span class="u">KES</span></div></div>
       </div>
     `;
     const barWrap = document.createElement('div');

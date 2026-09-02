@@ -16,6 +16,9 @@
   th { background: #243b6b; color: white; text-align: left; font-weight: bold; padding: 7pt 6pt; border: 1px solid #243b6b; }
   td { padding: 6pt; border: 1px solid #cdd5e2; vertical-align: top; }
   tr:nth-child(even) td { background: #f4f7fb; }
+  tr { page-break-inside: avoid; }
+  .results-table td:first-child { font-weight: bold; color: #2d4578; }
+  .finding { background: #f7f9fc; border: 1px solid #ccd5e5; padding: 8pt 10pt; margin: 6pt 0 14pt; }
   .cover { text-align: center; padding-top: 150pt; page-break-after: always; }
   .cover h1 { font-size: 28pt; text-align: center; }
   .cover .subtitle { font-size: 15pt; color: #536079; margin: 15pt auto 50pt; text-align: center; }
@@ -197,7 +200,18 @@
 
 <h3>5.1 Demand and kitchen capacity</h3>
 
-<p>The institution is modeled to serve <strong>855,000 meals per year</strong>. At 0.25 kWh of useful energy per meal, useful cooking demand is <strong>213.75 MWh per year</strong>. Six pots are required to serve 1,500 students in one meal cycle. The configured four pots can serve approximately 1,000 students, producing a <strong>two-pot capacity gap</strong>.</p>
+<table class="results-table">
+  <tr><th>Demand or capacity indicator</th><th>Result</th><th>Interpretation</th></tr>
+  <tr><td>Students</td><td class="number">1,500</td><td>Default institutional planning baseline</td></tr>
+  <tr><td>Meals per student per day</td><td class="number">3</td><td>Breakfast, lunch, and supper planning assumption</td></tr>
+  <tr><td>School days per year</td><td class="number">190</td><td>Operational calendar used by the model</td></tr>
+  <tr><td>Annual meals served</td><td class="number"><strong>855,000</strong></td><td>1,500 students × 3 meals × 190 days</td></tr>
+  <tr><td>Useful energy per meal</td><td class="number">0.25 kWh</td><td>Editable engineering assumption</td></tr>
+  <tr><td>Annual useful cooking demand</td><td class="number"><strong>213.75 MWh</strong></td><td>855,000 meals × 0.25 kWh</td></tr>
+  <tr><td>Configured cooking pots</td><td class="number">4</td><td>Capacity for approximately 1,000 students per cycle</td></tr>
+  <tr><td>Required cooking pots</td><td class="number">6</td><td>Based on 250 servings per pot and one batch per meal</td></tr>
+  <tr><td>Capacity gap</td><td class="number"><strong>2 pots</strong></td><td>Add two pot-equivalents or validate additional batches</td></tr>
+</table>
 
 <h3>5.2 Default technology results</h3>
 
@@ -216,7 +230,12 @@
   <tr><td>Five-year loan payment</td><td class="number">KES 39,150/month</td><td class="number">KES 0</td><td class="number">KES 36,703/month</td></tr>
 </table>
 
-<p>Under the default inputs, solar/electric reduces annual operating cost by approximately KES 1.55 million, or 98.6%, relative to firewood and avoids 137.8 tCO2 per year of direct emissions. Relative to LPG, it reduces operating cost by approximately KES 3.01 million, or 99.3%, and avoids 50.5 tCO2 per year.</p>
+<table class="results-table">
+  <tr><th>Solar/electric comparison</th><th>Against firewood</th><th>Against LPG</th></tr>
+  <tr><td>Annual operating-cost reduction</td><td class="number">KES 1.55m</td><td class="number">KES 3.01m</td></tr>
+  <tr><td>Percentage operating-cost reduction</td><td class="number">98.6%</td><td class="number">99.3%</td></tr>
+  <tr><td>Direct emissions avoided annually</td><td class="number">137.8 tCO2</td><td class="number">50.5 tCO2</td></tr>
+</table>
 
 <h3>5.3 Multi-criteria ranking</h3>
 
@@ -238,15 +257,25 @@
   <tr><td>Solar/electric tariff (–20% / +20%)</td><td class="number">KES 7.92m</td><td class="number">KES 7.87m</td></tr>
 </table>
 
-<p>All 600 modeled risk simulations produced a positive transition NPV. The median NPV was KES 7.84 million, with a P10 value of KES 5.78 million and a P90 value of KES 10.24 million. These results are robust within the dashboard's stated variation ranges. They do not test the much larger uncertainty concerning the solar/electric service boundary.</p>
+<table class="results-table">
+  <tr><th>Monte Carlo indicator</th><th>Result</th><th>Meaning</th></tr>
+  <tr><td>Number of simulations</td><td class="number">600</td><td>Reproducible planning simulations</td></tr>
+  <tr><td>Probability of positive NPV</td><td class="number"><strong>100%</strong></td><td>Every modeled transition result was positive within the stated ranges</td></tr>
+  <tr><td>P10 downside NPV</td><td class="number">KES 5.78m</td><td>Lower planning outcome</td></tr>
+  <tr><td>Median NPV</td><td class="number"><strong>KES 7.84m</strong></td><td>Central modeled outcome</td></tr>
+  <tr><td>P90 upside NPV</td><td class="number">KES 10.24m</td><td>Upper planning outcome</td></tr>
+</table>
+
+<div class="finding"><strong>Interpretation:</strong> The modeled transition remains financially positive within the dashboard's stated price, demand, and setup-cost ranges. The simulations do not test the much larger uncertainty concerning whether the solar/electric observations cover full cooking service.</div>
 
 <h3>5.5 Benchmark findings</h3>
 
-<p><strong>LPG:</strong> total consumption across the five-school cohort fell from 78,068 kg in 2023 to 71,971 kg in 2024, then increased to 74,501 kg in 2025. Average annual use ranges from 3.68 to 18.28 kg per student, with a median of 12.78 kg. The default 11.22 kg per student is a population-weighted value. Monthly completeness averages 72.8%, so variation should not be attributed to stove efficiency alone.</p>
-
-<p><strong>Firewood:</strong> annual use ranges from 21,000 to 300,000 kg and prices from KES 3.33 to KES 25 per kg. Only one site has enrollment data. The default 52.5 kg per student and 78,750 kg institutional total therefore depend on a single normalized observation.</p>
-
-<p><strong>Solar/electric:</strong> annual use ranges from 236.3 to 624.4 kWh across three sites, while installation costs range from KES 1.45 million to KES 2.20 million. These electricity quantities are too small to represent full institutional cooking demand without further explanation.</p>
+<table class="results-table">
+  <tr><th>Technology</th><th>Observed coverage</th><th>Key numerical findings</th><th>Data-quality finding</th></tr>
+  <tr><td>LPG</td><td>5 schools, 2023–2025</td><td>Consumption: 78,068 kg (2023), 71,971 kg (2024), and 74,501 kg (2025). Range: 3.68–18.28 kg/student/year. Median: 12.78 kg/student/year.</td><td>Average monthly completeness is 72.8%. The 11.22 kg/student default is population-weighted.</td></tr>
+  <tr><td>Firewood</td><td>3 sites</td><td>Annual use: 21,000–300,000 kg. Price: KES 3.33–25/kg. Default: 52.5 kg/student/year.</td><td>Only one site has enrollment; the normalized institutional default depends on one observation.</td></tr>
+  <tr><td>Solar/electric</td><td>3 sites</td><td>Annual use: 236.3–624.4 kWh. Installation cost: KES 1.45m–2.20m.</td><td>Recorded electricity use is too small to represent full institutional cooking demand without further explanation.</td></tr>
+</table>
 
 <h3>5.6 Evidence confidence</h3>
 
@@ -259,7 +288,14 @@
 
 <h3>5.7 Critical service-equivalence finding</h3>
 
-<p>After applying the dashboard efficiencies, LPG supplies approximately 118.5 MWh per year of useful energy, firewood supplies 63.0 MWh, and the solar/electric default supplies only 0.57 MWh. Compared with the modeled 213.75 MWh requirement, the default solar/electric quantity covers approximately <strong>0.27%</strong>. The default options therefore do not provide equal cooking service.</p>
+<table class="results-table">
+  <tr><th>Technology</th><th>Default input energy</th><th>Assumed efficiency</th><th>Estimated useful energy</th><th>Share of 213.75 MWh demand</th></tr>
+  <tr><td>LPG</td><td class="number">215.52 MWh</td><td class="number">55%</td><td class="number">118.54 MWh</td><td class="number">55.5%</td></tr>
+  <tr><td>Firewood</td><td class="number">315.00 MWh</td><td class="number">20%</td><td class="number">63.00 MWh</td><td class="number">29.5%</td></tr>
+  <tr><td>Solar/electric</td><td class="number">0.71 MWh</td><td class="number">80%</td><td class="number">0.57 MWh</td><td class="number"><strong>0.27%</strong></td></tr>
+</table>
+
+<div class="finding"><strong>Finding:</strong> The default options do not provide equal cooking service. The solar/electric benchmark appears to cover a partial load or a different measurement boundary.</div>
 
 <p>When all technologies are instead sized to deliver the modeled useful demand, the indicative results change materially:</p>
 
