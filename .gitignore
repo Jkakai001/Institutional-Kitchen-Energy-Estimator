@@ -6,3 +6,7 @@
 .DS_Store
 .vercel/
 
+# Python virtual environment
+.venv/
+__pycache__/
+
