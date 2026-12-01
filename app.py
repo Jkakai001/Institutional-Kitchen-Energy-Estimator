@@ -4,16 +4,14 @@ dissertation's stated research objectives (see `new_data/Dissertation data 1.xls
 "Objectives" sheet). All formulas live in logic.py.
 """
 import json
-import unicodedata
 from datetime import datetime
 
 import plotly.graph_objects as go
 import plotly.io as pio
 import streamlit as st
-from fpdf import FPDF
-from fpdf.fonts import FontFace
 
 import logic as L
+from report import brief_filename, build_brief, make_payload
 
 st.set_page_config(
     page_title="Institutional Kitchen Energy Estimator",
@@ -915,131 +913,24 @@ st.space("large")
 # ---------------------------------------------------------------------------
 # Decision brief export
 # ---------------------------------------------------------------------------
-def pdf_safe(text):
-    """fpdf2's core fonts only support Latin-1, so swap the few Unicode
-    characters this report uses for plain-ASCII equivalents."""
-    text = unicodedata.normalize("NFKC", str(text))
-    replacements = {
-        "–": "-", "—": "-", "·": "-", "₂": "2", "→": "->",
-        "’": "'", "‘": "'", "“": '"', "”": '"', "×": "x",
-    }
-    for src, dst in replacements.items():
-        text = text.replace(src, dst)
-    return text.encode("latin-1", "replace").decode("latin-1")
-
-
-def build_decision_report_pdf():
-    pdf = FPDF()
-    pdf.set_auto_page_break(auto=True, margin=15)
-    pdf.add_page()
-
-    def heading(text):
-        pdf.set_font("Helvetica", "B", 13)
-        pdf.ln(3)
-        pdf.cell(0, 8, pdf_safe(text), new_x="LMARGIN", new_y="NEXT")
-        pdf.set_font("Helvetica", "", 10)
-
-    def para(text):
-        pdf.multi_cell(0, 6, pdf_safe(text), new_x="LMARGIN", new_y="NEXT")
-
-    def bullet(text):
-        pdf.multi_cell(0, 6, pdf_safe(f"- {text}"), new_x="LMARGIN", new_y="NEXT")
-
-    pdf.set_font("Helvetica", "B", 16)
-    pdf.cell(0, 10, pdf_safe("Institutional Kitchen Energy Decision Brief"), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_font("Helvetica", "", 9)
-    pdf.set_text_color(110, 110, 110)
-    pdf.cell(0, 6, pdf_safe(f"Generated: {datetime.now():%Y-%m-%d %H:%M}"), new_x="LMARGIN", new_y="NEXT")
-    pdf.set_text_color(0, 0, 0)
-
-    heading("Research objectives")
-    para(f"General objective: {OBJECTIVES.get('generalObjective', '')}")
-    for i, obj in enumerate(OBJECTIVES.get("specificObjectives", []), 1):
-        para(f"{i}. {obj}")
-
-    heading("Institution scenario")
-    bullet(f"Students: {L.fmt(state.students)}")
-    bullet(f"Meals per day: {state.meals}")
-    bullet(f"School days per year: {state.schoolDays}")
-    bullet(f"Cooking pots/boilers: {state.pots}")
-    bullet(f"Methodology: {'Bottom-up engineering model' if state.modelMode=='engineering' else 'Empirical baseline scaling'}")
-    bullet(f"Analysis period: {state.analysisYears} years")
-    bullet(f"Discount rate: {state.discountRate*100:.1f}%")
-    bullet(f"Loan terms: {state.loanRate*100:.1f}% for {state.loanYears} years")
-
-    heading("Recommendation")
-    para(f"{name(winner['key'])} ranks highest with a decision score of {winner['score']:.1f}/100."
-         if winner else "No recommendation: configure at least one priced source.")
-
-    heading("Technology results")
-    with pdf.table(col_widths=(16, 18, 18, 16, 16, 16, 18), text_align="RIGHT",
-                   headings_style=FontFace(emphasis="BOLD", size_pt=9), line_height=6) as table:
-        header = table.row()
-        for col in ["Source", "Consumption", "Annual cost", "Useful energy", "Carbon", "LCOC", "Confidence"]:
-            header.cell(col)
-        for r in all_list:
-            life, conf = lifecycles[r["key"]], evidence[r["key"]]
-            row = table.row()
-            row.cell(pdf_safe(name(r["key"])), align="LEFT")
-            row.cell(pdf_safe(f"{L.fmt(r['consumptionYear'],1)} {TYPES[r['key']]['unit']}"))
-            row.cell(pdf_safe(f"KES {L.fmt(r['totalCostYear'])}"))
-            row.cell(pdf_safe(f"{L.fmt(r['usefulEnergyYear'])} kWh"))
-            row.cell(pdf_safe(f"{L.fmt(r['co2Year'])} kg"))
-            row.cell(pdf_safe(f"KES {life['lcoc']:.2f}"))
-            row.cell(f"{conf['score']}%")
-
-    bank_rows = sorted(
-        [{**bank, **L.bank_loan_payment(state.bankLoanAmount, bank["rate"])} for bank in L.BANK_FINANCE_RATES],
-        key=lambda b: b["total"],
-    )
-    heading("Five-year Kenyan bank financing comparison")
-    para(f"Loan amount: KES {L.fmt(state.bankLoanAmount)}")
-    with pdf.table(col_widths=(10, 36, 20, 24, 24, 24), text_align="RIGHT",
-                   headings_style=FontFace(emphasis="BOLD", size_pt=9), line_height=6) as table:
-        header = table.row()
-        for col in ["Rank", "Bank", "Rate", "Monthly", "Total paid", "Interest"]:
-            header.cell(col)
-        for i, bank in enumerate(bank_rows):
-            row = table.row()
-            row.cell(str(i + 1))
-            row.cell(pdf_safe(bank["name"]), align="LEFT")
-            row.cell(f"{bank['rate']*100:.2f}%")
-            row.cell(pdf_safe(f"KES {L.fmt(bank['monthly'])}"))
-            row.cell(pdf_safe(f"KES {L.fmt(bank['total'])}"))
-            row.cell(pdf_safe(f"KES {L.fmt(bank['interest'])}"))
-
-    heading("Model assumptions and limitations")
-    bullet(f"Useful cooking energy: {state.usefulMeal} kWh per meal.")
-    bullet(f"Stove efficiencies: LPG {state.efficiency['lpg']*100:.0f}%, Firewood {state.efficiency['firewood']*100:.0f}%, "
-           f"Electric {state.efficiency['electric']*100:.0f}%.")
-    bullet("Each technology is represented by ONE real case-study institution (not a multi-site benchmark): "
-           f"LPG from {SOURCES_META.get('lpg',{}).get('schoolLabel','School A')} "
-           f"({meta.get('startYear')}-{meta.get('endYear')}, {L.fmt(state.students)}-student normalized), "
-           f"firewood from {SOURCES_META.get('firewood',{}).get('schoolLabel','School B')} (annualized lorry "
-           "deliveries), electric from "
-           f"{SOURCES_META.get('electric',{}).get('schoolLabel','School C')} (metered snapshot, 200 students, "
-           "scaled to the chosen enrollment).")
-    bullet("Electric's emission factor uses Kenya's UNFCCC CDM standardized baseline grid combined margin "
-           "(~0.317 kg CO2/kWh) - published Kenya grid figures vary by methodology and year.")
-    bullet("LPG's maintenance cost (KES 15,000/year) is a planning placeholder, not from the source data, "
-           "which reported none.")
-    bullet("Reliability scores, uncertainty ranges and engineering defaults are editable planning assumptions.")
-    bullet("Bank loan estimates assume 60 equal monthly reducing-balance payments and exclude fees, insurance, "
-           "taxes and future rate changes.")
-    bullet("KCB and Equity rates are user-specified. Other bank rates are indicative June 2026 averages "
-           "reported from CBK data; actual offers are borrower- and product-specific.")
-    bullet("A site engineering survey, supplier quotations and financing approval are required before investment.")
-
-    return bytes(pdf.output())
-
+brief_results, brief_inputs = make_payload(
+    state, all_results, lifecycles, scores, baseline["key"], evidence, TYPES,
+    SOURCES_META, OBJECTIVES, L.BANK_FINANCE_RATES, L.RELIABILITY,
+)
 
 with st.container(border=True):
     st.subheader("Decision brief", icon=":material/description:")
-    st.caption("Export the current assumptions, calculations, recommendation and limitations as a shareable document.")
-    st.download_button(
-        "Download report (PDF)", data=build_decision_report_pdf(), icon=":material/download:",
-        file_name=f"kitchen-energy-decision-brief-{datetime.now():%Y-%m-%d}.pdf", mime="application/pdf",
-    )
+    st.caption("A two-page PDF built from the current inputs and results: recommendation, comparison "
+               "charts, financing and assumptions. It changes whenever you change the scenario.")
+    if scores:
+        st.download_button(
+            "Download decision brief (PDF)", icon=":material/download:",
+            # Built only when clicked (callable), so reruns don't pay for chart + PDF rendering.
+            data=lambda: build_brief(brief_results, brief_inputs),
+            file_name=brief_filename(brief_inputs), mime="application/pdf",
+        )
+    else:
+        st.caption("Switch on at least one priced source to enable the brief.")
 
     with st.expander("Assumptions & sources", icon=":material/menu_book:"):
         st.markdown(f"""

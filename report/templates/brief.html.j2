@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Institutional Kitchen Energy Decision Brief</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0 13mm 14mm 13mm;
+    @bottom-left {
+      content: "Institutional Kitchen Energy Estimator · Planning estimate, not an investment approval";
+      font: 7.5pt Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif; color: #6b7280;
+    }
+    @bottom-right {
+      content: "Page " counter(page);
+      font: 7.5pt Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif; color: #6b7280;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { font-family: Helvetica, Arial, "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 9.5pt;
+         line-height: 1.4; color: #1f2937; }
+  body { margin: 0; }
+  sub { font-size: 70%; line-height: 0; vertical-align: -0.25em; }
+  .page2 { break-before: page; }
+  h2 { font-size: 13pt; color: #163a5f; margin: 0 0 1.6mm; font-weight: bold; }
+  section { break-inside: avoid; margin-top: 3.6mm; }
+  p { margin: 0; }
+
+  /* Header band (bleeds to the page edges) */
+  .band { background: #163a5f; color: #fff; margin: 0 -13mm; padding: 7.5mm 13mm 5.5mm; }
+  .kicker { font-size: 7.5pt; letter-spacing: 0.14em; text-transform: uppercase; color: #a9c4e4; font-weight: bold; }
+  .band h1 { font-size: 20pt; line-height: 1.15; margin: 1.4mm 0 1.2mm; font-weight: bold; }
+  .band .sub { font-size: 9pt; color: #d6e2f0; }
+  .strip { background: #163a5f; color: #fff; margin: 0 -13mm; padding: 3.2mm 13mm; font-size: 8.5pt;
+           font-weight: bold; letter-spacing: 0.04em; }
+  .strip span { color: #a9c4e4; font-weight: normal; }
+
+  /* Recommendation */
+  .rec { background: #e8f0fb; border-left: 4px solid #2b7de9; padding: 2.8mm 4.5mm; margin-top: 4mm; break-inside: avoid; }
+  .rec h2 { margin-bottom: 1.2mm; }
+  .rec p { font-size: 9.5pt; }
+
+  /* KPI cards */
+  .kpis { display: flex; gap: 3mm; margin-top: 3.4mm; }
+  .kpi { flex: 1; background: #f3f4f6; border-left: 4px solid; padding: 2.6mm 3.2mm; }
+  .kpi .label { font-size: 7.5pt; color: #4b5563; text-transform: uppercase; letter-spacing: 0.05em; font-weight: bold; }
+  .kpi .value { font-size: 16pt; font-weight: bold; color: #111827; line-height: 1.2; margin-top: 0.8mm; }
+  .kpi .value small { font-size: 9pt; color: #6b7280; font-weight: normal; }
+  .kpi .sub { font-size: 7.8pt; color: #4b5563; }
+
+  /* Charts */
+  .charts3 { display: flex; justify-content: space-between; }
+  .charts3 img { width: 58mm; height: 40mm; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 8.6pt; break-inside: avoid; }
+  th { background: #163a5f; color: #fff; font-weight: bold; text-align: right; padding: 1.7mm 2.2mm; font-size: 8pt; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 1.3mm 2.2mm; text-align: right; border-bottom: 0.5px solid #e5e7eb; font-variant-numeric: tabular-nums; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  tr.win td { background: #e8f0fb; font-weight: bold; }
+  td.tech { border-left: 4px solid; }
+  .note { font-size: 7.3pt; color: #6b7280; margin-top: 1.4mm; line-height: 1.35; }
+
+  /* What this means */
+  .means { display: flex; gap: 5mm; align-items: flex-start; }
+  .means img { width: 88mm; height: 57mm; flex: none; }
+  ul { margin: 0; padding-left: 4.2mm; }
+  li { margin: 0 0 1.8mm; }
+  li::marker { color: #2b7de9; }
+  .means ul { flex: 1; padding-top: 2mm; }
+
+  /* Page 2 */
+  .tiles { display: flex; flex-wrap: wrap; gap: 2.4mm; }
+  .tile { width: calc(25% - 1.8mm); background: #f3f4f6; padding: 2.2mm 3mm; }
+  .tile .label { font-size: 7.3pt; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tile .value { font-size: 11pt; font-weight: bold; color: #111827; }
+  .bankimg { width: 184mm; display: block; margin-bottom: 2mm; }
+  tr.best td { background: #e8f0fb; font-weight: bold; }
+  tr.best td:first-child { border-left: 4px solid #163a5f; }
+  tr.rest td:first-child { border-left: 4px solid #9fb3c8; }
+  .loan-notes { font-size: 8.4pt; margin: 1.2mm 0 2.4mm; }
+  .cols { columns: 2; column-gap: 7mm; font-size: 8.3pt; line-height: 1.38; }
+  .cols li { break-inside: avoid; }
+  .about { font-size: 8.8pt; color: #374151; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<header class="band">
+  <div class="kicker">Decision brief · Institutional cooking energy, Kenya</div>
+  <h1>Institutional Kitchen Energy Decision Brief</h1>
+  <div class="sub">{{ techs_compared }} · {{ students }} students · Generated {{ generated }}</div>
+</header>
+
+{% if empty %}
+<div class="rec">
+  <h2>No recommendation yet</h2>
+  <p>Switch on at least one priced source in the app (consumption plus a price or setup cost), then download the brief again.</p>
+</div>
+{% else %}
+
+<div class="rec">
+  <h2>{{ rec_title }}</h2>
+  <p>{% for s in rec_sentences %}{{ s | rich }} {% endfor %}</p>
+</div>
+
+<div class="kpis">
+  {% for k in kpis %}
+  <div class="kpi" style="border-left-color: {{ k.color }}">
+    <div class="label">{{ k.label | rich }}</div>
+    <div class="value">{{ k.value }}{% if k.suffix %}<small>{{ k.suffix }}</small>{% endif %}</div>
+    <div class="sub">{{ k.sub }}</div>
+  </div>
+  {% endfor %}
+</div>
+
+<section>
+  <h2>How the options compare</h2>
+  <div class="charts3">
+    <img src="{{ chart_cost }}" alt="Annual running cost by option">
+    <img src="{{ chart_lcoc }}" alt="Cost per meal by option">
+    <img src="{{ chart_co2 }}" alt="Annual emissions by option">
+  </div>
+</section>
+
+<section>
+  <h2>Technology results</h2>
+  <table>
+    <thead><tr>
+      <th>Technology</th><th>Fuel use / yr</th><th>Annual cost (KES)</th><th>Useful energy (kWh)</th>
+      <th>CO<sub>2</sub> (t/yr)</th><th>Cost/meal (KES)</th><th>Confidence</th>
+    </tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{{ 'win' if r.top }}">
+        <td class="tech" style="border-left-color: {{ colors[r.key][0] }}">{{ r.name }}{% if r.top %} ★{% endif %}</td>
+        <td>{{ r.fuel }}</td><td>{{ r.cost }}</td><td>{{ r.useful }}</td><td>{{ r.co2 }}</td>
+        <td>{{ r.lcoc }}</td><td>{{ r.conf }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">{{ table_note }}</p>
+</section>
+
+<section>
+  <h2>What this means</h2>
+  <div class="means">
+    <img src="{{ chart_bubble }}" alt="Cost per meal against emissions per meal; bubble size shows data confidence">
+    <ul>
+      {% for b in bullets %}<li><b>{{ b.lead | rich }}</b> {{ b.text | rich }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============================== PAGE 2 ============================== -->
+<div class="page2">
+  <div class="strip">Institutional Kitchen Energy Decision Brief <span>· {{ students }} students · {{ generated }}</span></div>
+
+  <section>
+    <h2>Institution scenario</h2>
+    <div class="tiles">
+      {% for label, value in tiles %}
+      <div class="tile"><div class="label">{{ label }}</div><div class="value">{{ value }}</div></div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section>
+    <h2>{{ loan_title }}</h2>
+    {% if bank_rows %}
+    <p class="loan-notes">{{ loan_notes | rich }}</p>
+    <img class="bankimg" src="{{ bank_chart }}" alt="Total loan interest by bank, lowest first">
+    <table>
+      <thead><tr><th>Bank</th><th>Rate</th><th>Monthly</th><th>Total paid</th><th>Interest</th></tr></thead>
+      <tbody>
+      {% for b in bank_rows %}
+        <tr class="{{ 'best' if b.best else 'rest' }}">
+          <td>{{ b.name }}{% if b.best %} ★{% endif %}</td><td>{{ b.rate }}</td><td>{{ b.monthly }}</td>
+          <td>{{ b.total }}</td><td>{{ b.interest }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="loan-notes">No loan amount is set in the app, so there is no financing comparison.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <h2>Assumptions and limitations</h2>
+    <ul class="cols">
+      {% for a in assumptions %}<li><b>{{ a.lead }}</b> {{ a.text | rich }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  {% if objective %}
+  <section>
+    <h2>About this study</h2>
+    <p class="about">{{ objective }} Figures come from one real case-study institution per technology, scaled to the scenario above, and recalculate whenever the app's inputs change.</p>
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+
+</body>
+</html>
